@@ -13,6 +13,8 @@ export interface ServiceLinkItem {
   href: string;
 }
 
+export const HOUSE_CLEANER_TITLE = "Professional House Cleaner";
+
 export const navigation: NavigationItems = {
   locations: [
     {

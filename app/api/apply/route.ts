@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
+import { createRateLimiter } from "@/lib/rate-limit";
 import { escapeSlack, postSlackMessage } from "@/lib/slack";
 
-// Receives job applications from the /careers form and adds them to the Airtable
-// applicants table. Expected Airtable fields (all single line text unless noted):
-// Name, Email, Phone, Role, Experience, Transportation, About (long text).
+// Receives job applications from the /careers form, adds them to the Airtable
+// applicants table, then notifies the hiring Slack channel. Expected Airtable fields:
+// First Name, Last Name, Role, City, Email, Phone, Experience, Driver's License,
+// Reliable Transportation, About (long text).
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const LIMITS = {
-  name: 100,
+  firstName: 100,
+  lastName: 100,
   role: 100,
   city: 100,
   email: 200,
@@ -17,9 +20,13 @@ const LIMITS = {
   experience: 50,
   driversLicense: 100,
   transportation: 10,
+  about: 2000,
 } as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Each IP gets 5 submissions per 10 minutes.
+const rateLimit = createRateLimiter(5, 10 * 60 * 1000);
 
 function field(body: Record<string, unknown>, key: keyof typeof LIMITS): string {
   const value = body[key];
@@ -34,6 +41,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Applications are not configured" }, { status: 500 });
   }
 
+  // The hosting proxy sets x-forwarded-for; the first entry is the client.
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  const retryAfter = rateLimit(ip);
+  if (retryAfter) {
+    return NextResponse.json(
+      { error: "Too many applications. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -46,7 +63,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const name = field(body, "name");
+  const firstName = field(body, "firstName");
+  const lastName = field(body, "lastName");
   const role = field(body, "role");
   const city = field(body, "city");
   const email = field(body, "email");
@@ -54,14 +72,19 @@ export async function POST(request: Request) {
   const experience = field(body, "experience")
   const driversLicense = field(body, "driversLicense")
   const transportation = field(body, "transportation")
+  const about = field(body, "about")
 
-  if (!name || !phone || !EMAIL_PATTERN.test(email)) {
-    return NextResponse.json({ error: "Name, phone, and a valid email are required" }, { status: 400 });
+  if (!firstName || !lastName || !phone || !EMAIL_PATTERN.test(email)) {
+    return NextResponse.json(
+      { error: "First name, last name, phone, and a valid email are required" },
+      { status: 400 },
+    );
   }
 
   const payload = {
     fields: {
-      Name: name,
+      "First Name": firstName,
+      "Last Name": lastName,
       Role: role,
       City: city,
       Email: email,
@@ -69,22 +92,31 @@ export async function POST(request: Request) {
       Experience: experience,
       "Driver's License": driversLicense,
       "Reliable Transportation": transportation,
+      About: about,
     },
   };
-  console.log("Apply form body:", body);
-  console.log("Airtable payload:", JSON.stringify(payload, null, 2));
 
-  const res = await fetch(`https://api.airtable.com/v0/${baseId}/${tableId}`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const createFailed = () =>
+    NextResponse.json({ error: "There was an error creating a prospect record" }, { status: 502 });
+
+  let res: Response;
+  try {
+    res = await fetch(`https://api.airtable.com/v0/${baseId}/${tableId}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (error) {
+    console.error("Airtable applicant create threw:", error);
+    return createFailed();
+  }
   if (!res.ok) {
-    console.error("Airtable applicant create failed:", res.status, await res.text());
-    return NextResponse.json({ error: "There was an error creating a prospect record" }, { status: 502 });
+    console.error("Airtable applicant create failed:", res.status, await res.text().catch(() => ""));
+    return createFailed();
   }
 
   // Link straight to the new Airtable record, if the response includes its id.
@@ -95,12 +127,17 @@ export async function POST(request: Request) {
     text: `*${label}*\n${escapeSlack(value) || "—"}`,
   });
 
+  // Slack rejects section text over 3000 characters, and escaping can lengthen the answer.
+  // The second replace drops an entity cut in half by the slice.
+  const aboutText = escapeSlack(about).slice(0, 2900).replace(/&[a-z]*$/, "");
+
   // Awaited so the serverless function isn't frozen before Slack is notified.
-  await postSlackMessage(`New applicant: ${name} (${role || "no role"})`, [
+  await postSlackMessage(`New applicant: ${firstName} ${lastName} (${role || "no role"})`, [
     {
       type: "section",
       fields: [
-        detail("Name", name),
+        detail("First name", firstName),
+        detail("Last name", lastName),
         detail("Role", role),
         detail("Phone", phone),
         detail("Email", email),
@@ -110,6 +147,9 @@ export async function POST(request: Request) {
         detail("Reliable transportation", transportation),
       ],
     },
+    ...(about
+      ? [{ type: "section", text: { type: "mrkdwn", text: `*Tell us about yourself*\n${aboutText}` } }]
+      : []),
     ...(recordId
       ? [
           {

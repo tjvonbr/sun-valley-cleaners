@@ -1,11 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { HOUSE_CLEANER_TITLE } from "@/lib/consts";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 
 const roleOverview = {
-  title: "House Cleaner",
+  title: HOUSE_CLEANER_TITLE,
   facts: [
     { label: "Location", value: "Scottsdale, AZ" },
     { label: "Compensation", value: "$25 – $30 / hour" },
@@ -29,7 +30,7 @@ const roleOverview = {
 };
 
 type Tab = "overview" | "application";
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "error" | "rate-limited";
 
 const fieldClass =
   "w-full rounded-md border border-primary/30 bg-background px-3 py-2 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -58,7 +59,7 @@ export default function RoleDetails() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, role: roleOverview.title }),
       });
-      setStatus(res.ok ? "success" : "error");
+      setStatus(res.ok ? "success" : res.status === 429 ? "rate-limited" : "error");
     } catch {
       setStatus("error");
     }
@@ -142,9 +143,15 @@ export default function RoleDetails() {
             <form onSubmit={onSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="space-y-1">
-                  <span>Full name *</span>
-                  <input name="name" required maxLength={100} autoComplete="name" className={fieldClass} />
+                  <span>First name *</span>
+                  <input name="firstName" required maxLength={100} autoComplete="given-name" className={fieldClass} />
                 </label>
+                <label className="space-y-1">
+                  <span>Last name *</span>
+                  <input name="lastName" required maxLength={100} autoComplete="family-name" className={fieldClass} />
+                </label>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
                 <label className="space-y-1">
                   <span>Phone *</span>
                   <input
@@ -162,11 +169,11 @@ export default function RoleDetails() {
                     className={fieldClass}
                   />
                 </label>
+                <label className="space-y-1">
+                  <span>Email *</span>
+                  <input name="email" type="email" required maxLength={200} autoComplete="email" className={fieldClass} />
+                </label>
               </div>
-              <label className="block space-y-1">
-                <span>Email *</span>
-                <input name="email" type="email" required maxLength={200} autoComplete="email" className={fieldClass} />
-              </label>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="space-y-1">
                   <span>City</span>
@@ -216,6 +223,12 @@ export default function RoleDetails() {
               {status === "error" && (
                 <p role="alert" className="text-sm text-destructive">
                   Something went wrong. Please try again, or email
+                  hello@sunvalleycleaners.com.
+                </p>
+              )}
+              {status === "rate-limited" && (
+                <p role="alert" className="text-sm text-destructive">
+                  Too many attempts. Please wait 10 minutes and try again, or email
                   hello@sunvalleycleaners.com.
                 </p>
               )}
