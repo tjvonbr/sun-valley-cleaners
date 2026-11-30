@@ -1,5 +1,6 @@
 import Link from "next/link";
 import RoleDetails from "@/components/role-details";
+import { HOUSE_CLEANER_TITLE } from "@/lib/consts";
 
 export const metadata = {
   title: "Careers | Sun Valley Cleaners Scottsdale, AZ",
@@ -31,7 +32,7 @@ const reasons = [
 const openRoles = [
   {
     department: "Cleaning",
-    title: "Professional House Cleaner",
+    title: HOUSE_CLEANER_TITLE,
     details: [
       ["Cleaning", "Scottsdale, AZ"],
       ["$25 – $30 / hour"],

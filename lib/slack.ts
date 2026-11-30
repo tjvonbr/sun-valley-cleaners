@@ -1,5 +1,6 @@
 // Posts a message to a Slack channel via the Bot API (chat.postMessage).
-// Requires SLACK_BOT_TOKEN (xoxb-..., scope chat:write) and SLACK_CHANNEL_ID.
+// Requires SLACK_APP_TRACKER_BOT_TOKEN (xoxb-..., scope chat:write) and
+// SLACK_HIRING_CHANNEL_ID.
 // Never throws: a Slack problem must not break the caller.
 
 // Slack treats &, < and > as control characters in message text.
