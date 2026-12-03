@@ -3,7 +3,7 @@ title: Deep Cleaning Checklist for Scottsdale Homes (2026)
 description: >-
   Room-by-room deep cleaning checklist for Scottsdale homes, built to tackle
   desert dust and hard water stains other guides overlook.
-date: '2026-11-30'
+date: '2026-12-02'
 author: Sun Valley Cleaners
 blogrId: 6162
 image: /images/blog/deep-clean-checklist.png
@@ -195,4 +195,4 @@ A deep clean built around Scottsdale's actual conditions - dust infiltration and
 - [Arizona Department of Environmental Quality](https://azdeq.gov/)
 - [City of Scottsdale Water Quality Information](https://www.scottsdaleaz.gov/water/water-quality)
 
-**Related:** [deep cleaning services scottsdale](https://sunvalleycleaners.com/services/deep-cleaning/)
+**Related:** [deep cleaning services scottsdale](https://sunvalleycleaners.com/services/deep-cleaning/), [desert dust cleaning guide](https://sunvalleycleaners.com/blog/desert-dust-cleaning)
