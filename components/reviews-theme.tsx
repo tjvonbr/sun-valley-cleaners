@@ -11,7 +11,20 @@ const CSS = `
   .summary-bar__btn:hover { background-color: #C4643F !important; }
 `;
 
-export default function ReviewsTheme({ widgetId }: { widgetId: string }) {
+// Leaves just the list of reviews: no heading, rating summary card or outer padding, so the
+// page can supply its own section heading.
+const LIST_ONLY_CSS = `
+  .widget { padding-top: 0 !important; padding-bottom: 0 !important; }
+  .widget > .title, .summary-bar { display: none !important; }
+`;
+
+export default function ReviewsTheme({
+  widgetId,
+  listOnly = false,
+}: {
+  widgetId: string;
+  listOnly?: boolean;
+}) {
   useEffect(() => {
     const container = document.getElementById(widgetId);
     if (!container) return;
@@ -21,7 +34,7 @@ export default function ReviewsTheme({ widgetId }: { widgetId: string }) {
       if (!root || root.querySelector(`style[${STYLE_ATTR}]`)) return;
       const style = document.createElement("style");
       style.setAttribute(STYLE_ATTR, "");
-      style.textContent = CSS;
+      style.textContent = listOnly ? CSS + LIST_ONLY_CSS : CSS;
       root.appendChild(style);
     };
 
@@ -29,7 +42,7 @@ export default function ReviewsTheme({ widgetId }: { widgetId: string }) {
     const observer = new MutationObserver(apply);
     observer.observe(container, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [widgetId]);
+  }, [widgetId, listOnly]);
 
   return null;
 }
