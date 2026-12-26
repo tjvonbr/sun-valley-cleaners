@@ -60,7 +60,7 @@ export default async function SitePage({ params }: SitePageProps) {
           ) : null}
 
           <div
-            className="prose prose-lg max-w-none rounded-lg bg-background p-6 prose-headings:text-foreground prose-p:text-foreground prose-a:text-secondary prose-strong:text-foreground prose-li:text-foreground lg:p-10"
+            className="prose prose-lg max-w-none rounded-lg bg-background p-6 prose-headings:text-foreground prose-p:text-foreground prose-a:text-primary prose-strong:text-foreground prose-li:text-foreground lg:p-10"
             dangerouslySetInnerHTML={{ __html: page.contentHtml }}
           />
 
@@ -68,7 +68,7 @@ export default async function SitePage({ params }: SitePageProps) {
             <p className="mb-4 text-background">Ready to book your cleaning?</p>
             <a
               href="/book-appointment"
-              className="inline-block rounded-lg bg-secondary px-8 py-3 font-bold text-white transition-colors hover:bg-secondary/90"
+              className="inline-block rounded-lg bg-primary px-8 py-3 font-bold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Book a Cleaning
             </a>

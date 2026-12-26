@@ -50,7 +50,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -84,7 +84,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Streamlined Cleaning Process:</b> Our team uses an
@@ -96,7 +96,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Odor & Allergen Removal:</b> Move out cleaning in
@@ -108,7 +108,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Detailing for High-Impact Areas:</b> We focus on spots
@@ -152,7 +152,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Smoother Landlord & Buyer Approval:</b> Move out cleaning
@@ -164,7 +164,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Healthier Environment for New Occupants:</b> Deep move out
@@ -172,7 +172,7 @@ export default function Home() {
                     <a
                       href="https://en.wikipedia.org/wiki/Chandler,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Chandler, AZ
                     </a>{" "}
@@ -183,7 +183,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Maximizing Property Appeal:</b> Clean, polished surfaces

@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "What are trusted housekeeping services in Chandler, AZ?",
     answer:
-      "Trusted housekeeping services in Chandler, AZ include comprehensive dusting, vacuuming, mopping, bathroom cleaning, kitchen maintenance, and surface care. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-secondary'>Sun Valley Cleaners</a> tailors each service to your home's unique requirements.",
+      "Trusted housekeeping services in Chandler, AZ include comprehensive dusting, vacuuming, mopping, bathroom cleaning, kitchen maintenance, and surface care. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-primary'>Sun Valley Cleaners</a> tailors each service to your home's unique requirements.",
   },
   {
     question:
@@ -58,7 +58,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -98,7 +98,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Personalized Service Plans:</b> Our trusted housekeeping
@@ -109,7 +109,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Punctual and Professional:</b> We respect your time with
@@ -120,7 +120,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Background-Checked Team:</b> Our housekeepers are carefully
@@ -161,14 +161,14 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Beat the Arizona Dust in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Chandler,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Chandler, AZ
                     </a>:</b> Chandler&apos;s dry climate means
@@ -179,7 +179,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Reclaim Your Free Time:</b> Professional housekeeping
@@ -190,7 +190,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Preserve Your Home:</b> Routine housekeeping prevents

@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "What is included in reliable apartment cleaning in Chandler, AZ?",
     answer:
-      "Reliable apartment cleaning in Chandler, AZ covers kitchens, bathrooms, bedrooms, and living spaces with consistent, high-quality results. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-secondary'>Sun Valley Cleaners</a> ensures every surface is sanitized, floors are spotless, and your apartment feels fresh after every visit.",
+      "Reliable apartment cleaning in Chandler, AZ covers kitchens, bathrooms, bedrooms, and living spaces with consistent, high-quality results. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-primary'>Sun Valley Cleaners</a> ensures every surface is sanitized, floors are spotless, and your apartment feels fresh after every visit.",
   },
   {
     question:
@@ -92,14 +92,14 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Trusted Service in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Chandler,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Chandler, AZ
                     </a>:</b> Our apartment cleaning team in Chandler is known
@@ -110,7 +110,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Customized Cleaning Plans:</b> Whether you need weekly
@@ -122,7 +122,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Safe and Eco-Friendly Products:</b> We use non-toxic,
@@ -164,7 +164,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Reduces Allergens and Dust:</b> Chandler&apos;s desert climate
@@ -176,7 +176,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Maximizes Small Space Comfort:</b> Apartments require
@@ -187,7 +187,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Protects Your Security Deposit:</b> Regular apartment

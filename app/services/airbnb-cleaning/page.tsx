@@ -49,7 +49,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -87,7 +87,7 @@ export default function Home() {
 
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Tailored Services for Every Rental:</b> Our Scottsdale Airbnb
                     cleaning adapts to your property type—whether it’s a cozy
@@ -97,7 +97,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Consistent Results You Can Rely On:</b> Our cleaning
                     specialists arrive on time, follow precise checklists, and
@@ -107,7 +107,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Flexible Cleaning Schedules:</b> We accommodate your
                     booking calendar with same-day and scheduled Airbnb cleaning
@@ -147,13 +147,13 @@ export default function Home() {
 
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Boosts Guest Ratings:</b> Trusted Airbnb cleaning in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Scottsdale_(Phoenix)"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Scottsdale, AZ
                     </a>{" "}
@@ -163,7 +163,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Maintains Property Value:</b> Routine professional
                     cleaning preserves flooring, furniture, and fixtures while
@@ -172,7 +172,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Creates a Lasting Impression:</b> Guests remember
                     spotless, well-kept spaces. With our Scottsdale Airbnb cleaning,
@@ -203,19 +203,19 @@ export default function Home() {
         <div className="py-8 px-5 w-full flex flex-col items-center text-center bg-card">
           <p className="max-w-2xl text-muted-foreground">
             We also offer{" "}
-            <Link href="/services/house-cleaning" className="underline text-secondary">
+            <Link href="/services/house-cleaning" className="underline text-primary">
               standard cleaning
             </Link>
             ,{" "}
-            <Link href="/services/deep-cleaning" className="underline text-secondary">
+            <Link href="/services/deep-cleaning" className="underline text-primary">
               deep cleaning
             </Link>
             , and{" "}
-            <Link href="/services/move-cleaning" className="underline text-secondary">
+            <Link href="/services/move-cleaning" className="underline text-primary">
               move-in/move-out cleaning
             </Link>{" "}
             services. See what&apos;s included in our{" "}
-            <Link href="/cleaning-checklist" className="underline text-secondary">
+            <Link href="/cleaning-checklist" className="underline text-primary">
               cleaning checklist
             </Link>
             .

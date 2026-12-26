@@ -25,23 +25,23 @@ export default function ContactPage() {
         </p>
         <p className="text-muted-foreground text-sm">
           Looking for a specific service? Check out our{" "}
-          <Link href="/services/house-cleaning" className="underline text-secondary">
+          <Link href="/services/house-cleaning" className="underline text-primary">
             standard cleaning
           </Link>
           ,{" "}
-          <Link href="/services/deep-cleaning" className="underline text-secondary">
+          <Link href="/services/deep-cleaning" className="underline text-primary">
             deep cleaning
           </Link>
           ,{" "}
-          <Link href="/services/move-cleaning" className="underline text-secondary">
+          <Link href="/services/move-cleaning" className="underline text-primary">
             move-in/move-out cleaning
           </Link>
           , and{" "}
-          <Link href="/services/airbnb-cleaning" className="underline text-secondary">
+          <Link href="/services/airbnb-cleaning" className="underline text-primary">
             Airbnb cleaning
           </Link>
           {" "}pages, or{" "}
-          <Link href="/book-appointment" className="underline text-secondary">
+          <Link href="/book-appointment" className="underline text-primary">
             book an appointment
           </Link>{" "}
           directly.

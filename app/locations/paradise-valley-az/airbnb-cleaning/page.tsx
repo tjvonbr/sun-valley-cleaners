@@ -49,7 +49,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -87,7 +87,7 @@ export default function Home() {
 
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Tailored Services for Every Rental:</b> Our Paradise Valley Airbnb
                     cleaning adapts to your property type—whether it’s a cozy
@@ -97,7 +97,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Consistent Results You Can Rely On:</b> Our cleaning
                     specialists arrive on time, follow precise checklists, and
@@ -107,7 +107,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Flexible Cleaning Schedules:</b> We accommodate your
                     booking calendar with same-day and scheduled Airbnb cleaning
@@ -147,13 +147,13 @@ export default function Home() {
 
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Boosts Guest Ratings:</b> Trusted Airbnb cleaning in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Paradise_Valley,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Paradise Valley, AZ
                     </a>{" "}
@@ -163,7 +163,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Maintains Property Value:</b> Routine professional
                     cleaning preserves flooring, furniture, and fixtures while
@@ -172,7 +172,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Creates a Lasting Impression:</b> Guests remember
                     spotless, well-kept spaces. With our Paradise Valley Airbnb cleaning,

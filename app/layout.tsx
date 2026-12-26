@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Lora, Outfit } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-outfit",
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
 });
-const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
 
 export default function RootLayout({
   children,
@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(inter.className, inter.variable, outfit.variable, lora.variable)}>
+      <body className={cn(dmSans.className, dmSans.variable, fraunces.variable)}>
         <Header />
         {children}
         <Footer />

@@ -226,7 +226,7 @@ export default function MoveInCleanPage() {
             {whatsLeftBehind.map((item) => (
               <li key={item} className="flex items-start space-x-2">
                 <div className="flex-shrink-0 pt-1">
-                  <IconCircleCheck className="w-5 h-5 text-secondary" />
+                  <IconCircleCheck className="w-5 h-5 text-primary" />
                 </div>
                 <p className="text-foreground">{item}</p>
               </li>
@@ -256,7 +256,7 @@ export default function MoveInCleanPage() {
                 {group.items.map((item) => (
                   <li key={item} className="flex items-start space-x-2">
                     <div className="flex-shrink-0 pt-1">
-                      <IconCircleCheck className="w-4 h-4 text-secondary" />
+                      <IconCircleCheck className="w-4 h-4 text-primary" />
                     </div>
                     <p className="text-muted-foreground text-sm">{item}</p>
                   </li>
@@ -267,7 +267,7 @@ export default function MoveInCleanPage() {
         </div>
         <p className="text-center text-muted-foreground mt-8">
           For the full room-by-room breakdown across every service, see our{" "}
-          <Link href="/cleaning-checklist" className="underline text-secondary">
+          <Link href="/cleaning-checklist" className="underline text-primary">
             cleaning checklist
           </Link>
           .
@@ -323,7 +323,7 @@ export default function MoveInCleanPage() {
         </h2>
         <p className="text-muted-foreground">
           A{" "}
-          <Link href="/services/deep-cleaning" className="underline text-secondary">
+          <Link href="/services/deep-cleaning" className="underline text-primary">
             deep cleaning
           </Link>{" "}
           works around your belongings while you&apos;re already living in
@@ -444,7 +444,7 @@ export default function MoveInCleanPage() {
         <Accordion type="single" collapsible className="w-full">
           {faqs.map((faq) => (
             <AccordionItem key={faq.question} value={faq.question}>
-              <AccordionTrigger className="text-foreground hover:no-underline hover:text-secondary">
+              <AccordionTrigger className="text-foreground hover:no-underline hover:text-primary">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
@@ -476,15 +476,15 @@ export default function MoveInCleanPage() {
         </div>
         <p className="max-w-2xl text-muted-foreground pt-4">
           Moving out of your current place? See our{" "}
-          <Link href="/services/move-cleaning" className="underline text-secondary">
+          <Link href="/services/move-cleaning" className="underline text-primary">
             move-out cleaning
           </Link>
           . Already settled in and want a top-to-bottom refresh? Try our{" "}
-          <Link href="/services/deep-cleaning" className="underline text-secondary">
+          <Link href="/services/deep-cleaning" className="underline text-primary">
             deep cleaning service
           </Link>
           . See exactly what&apos;s included in our{" "}
-          <Link href="/cleaning-checklist" className="underline text-secondary">
+          <Link href="/cleaning-checklist" className="underline text-primary">
             cleaning checklist
           </Link>
           .

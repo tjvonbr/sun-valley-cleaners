@@ -38,28 +38,28 @@ export default function MoveCleanPage() {
           title="Move-in Cleaning"
           description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
         >
-          <IconBoxOpen className="size-12 text-secondary" />
+          <IconBoxOpen className="size-12 text-primary" />
         </ServiceCard>
         <ServiceCard
           title="Move-out Cleaning"
           description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
         >
-          <IconBox className="size-12 text-secondary" />
+          <IconBox className="size-12 text-primary" />
         </ServiceCard>
       </div>
 
       <div className="max-w-2xl mt-8 text-center text-muted-foreground">
         <p>
           Once you&apos;re settled in, keep your new home fresh with our{" "}
-          <Link href="/services/house-cleaning" className="underline text-secondary">
+          <Link href="/services/house-cleaning" className="underline text-primary">
             standard cleaning service
           </Link>
           . Need a thorough top-to-bottom clean? Try our{" "}
-          <Link href="/services/deep-cleaning" className="underline text-secondary">
+          <Link href="/services/deep-cleaning" className="underline text-primary">
             deep cleaning service
           </Link>
           . See exactly what&apos;s included in our{" "}
-          <Link href="/cleaning-checklist" className="underline text-secondary">
+          <Link href="/cleaning-checklist" className="underline text-primary">
             cleaning checklist
           </Link>
           .
