@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "What does thorough post construction cleaning in Gilbert, AZ include?",
     answer:
-      "Thorough post construction cleaning in Gilbert, AZ includes complete debris removal, fine dust extraction, surface polishing, window cleaning, and floor treatment. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-secondary'>Sun Valley Cleaners</a> ensures your newly built or renovated property is spotless and ready for occupancy.",
+      "Thorough post construction cleaning in Gilbert, AZ includes complete debris removal, fine dust extraction, surface polishing, window cleaning, and floor treatment. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-primary'>Sun Valley Cleaners</a> ensures your newly built or renovated property is spotless and ready for occupancy.",
   },
   {
     question:
@@ -58,7 +58,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -99,14 +99,14 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Complete Debris and Dust Extraction in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Gilbert,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Gilbert, AZ
                     </a>:</b> Our thorough post
@@ -118,7 +118,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Careful Surface Treatment:</b> We recognize that new
@@ -129,7 +129,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Builder and Developer Coordination:</b> We collaborate with
@@ -171,7 +171,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Safeguards Indoor Air Quality:</b> Construction dust harbors harmful particles that
@@ -182,7 +182,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Showcases Quality Workmanship:</b> Construction dust and residue
@@ -193,7 +193,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Protects Your Investment:</b> Construction debris and

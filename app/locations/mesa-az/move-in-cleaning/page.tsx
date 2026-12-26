@@ -57,7 +57,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -96,7 +96,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Budget-Friendly Deep Cleaning:</b> Our move in cleaning
@@ -107,7 +107,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Professional Quality at Fair Rates:</b> Sun Valley
@@ -118,7 +118,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Custom Plans for Every Move:</b> We tailor our services
@@ -160,14 +160,14 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Ensures a Healthier Start:</b> Move in cleaning in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Mesa,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Mesa, AZ
                     </a>{" "}
@@ -178,7 +178,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Boosts Comfort and Presentation:</b> A spotless home
@@ -190,7 +190,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Prevents Long-Term Buildup:</b> A professional deep clean

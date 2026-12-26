@@ -57,7 +57,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -97,7 +97,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Deep Disinfection for Health Protection:</b> Our move in
@@ -109,7 +109,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Luxury-Level Detailing:</b> We treat your new Gilbert
@@ -120,7 +120,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Eco-Friendly and Odor-Free Results:</b> Our cleaning
@@ -162,7 +162,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Eliminates Hidden Germs and Allergens:</b> Move in
@@ -170,7 +170,7 @@ export default function Home() {
                     <a
                       href="https://en.wikipedia.org/wiki/Gilbert,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Gilbert, AZ
                     </a>{" "}
@@ -181,7 +181,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Improves Property Longevity:</b> Professional cleaning
@@ -192,7 +192,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Sets the Tone for New Beginnings:</b> A clean home

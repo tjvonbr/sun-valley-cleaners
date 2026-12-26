@@ -38,22 +38,22 @@ export default function DeepCleanPage() {
           title="Deep Cleaning"
           description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
         >
-          <IconOven className="size-12 text-secondary" />
+          <IconOven className="size-12 text-primary" />
         </ServiceCard>
       </div>
 
       <div className="max-w-2xl mt-8 text-center text-muted-foreground">
         <p>
           Need regular upkeep instead? Our{" "}
-          <Link href="/services/house-cleaning" className="underline text-secondary">
+          <Link href="/services/house-cleaning" className="underline text-primary">
             standard cleaning service
           </Link>{" "}
           keeps your home fresh between deep cleans. Planning a move? Check out our{" "}
-          <Link href="/services/move-cleaning" className="underline text-secondary">
+          <Link href="/services/move-cleaning" className="underline text-primary">
             move-in/move-out cleaning
           </Link>
           . See exactly what&apos;s included in our{" "}
-          <Link href="/cleaning-checklist" className="underline text-secondary">
+          <Link href="/cleaning-checklist" className="underline text-primary">
             cleaning checklist
           </Link>
           .

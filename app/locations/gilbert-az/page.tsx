@@ -57,7 +57,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -91,7 +91,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Custom Cleaning Plans:</b> We offer personalized services
@@ -101,7 +101,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Respectful, Trained Staff:</b> Our friendly professionals
@@ -111,7 +111,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Locally Rooted Knowledge:</b> Our team understands the
@@ -119,7 +119,7 @@ export default function Home() {
                     <a
                       href="https://en.wikipedia.org/wiki/Gilbert,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       {" "}
                       Gilbert, AZ
@@ -162,7 +162,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Dust Control for Desert Living:</b> Gilberts dry air and
@@ -172,7 +172,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Protecting Busy Family Homes:</b> With many family
@@ -182,7 +182,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Long-Term Home Care:</b> Routine house cleaning in
@@ -220,62 +220,62 @@ export default function Home() {
               description="Our apartment cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/gilbert-az/apartment-cleaning"
             >
-              <IconSprayBottle className="size-12 text-secondary" />
+              <IconSprayBottle className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Deep Cleaning"
               description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/gilbert-az/deep-cleaning"
             >
-              <IconOven className="size-12 text-secondary" />
+              <IconOven className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Move-in Cleaning"
               description="Our move in cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/gilbert-az/move-in-cleaning"
             >
-              <IconBoxOpen className="size-12 text-secondary" />
+              <IconBoxOpen className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Move-out Cleaning"
               description="Our move out cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/gilbert-az/move-out-cleaning"
             >
-              <IconBox className="size-12 text-secondary" />
+              <IconBox className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Event Cleaning"
               description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
             >
-              <IconEvent className="size-12 text-secondary" />
+              <IconEvent className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Commercial Service"
               description="Our standard cleaning package includes dusting,vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/gilbert-az/commercial-cleaning"
             >
-              <IconBed className="size-12 text-secondary" />
+              <IconBed className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Airbnb Cleaning Service"
               description="Our airbnb cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/gilbert-az/airbnb-cleaning"
             >
-              <IconBed className="size-12 text-secondary" />
+              <IconBed className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Post Construction Cleaning"
               description="Our post construction cleaning package removes debris, dust, and residue from your newly built or renovated space. We ensure every surface is spotless and move-in ready!"
               link="/locations/gilbert-az/post-construction-cleaning"
             >
-              <IconSprayBottle className="size-12 text-secondary" />
+              <IconSprayBottle className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Housekeeping Services"
               description="Our housekeeping services provide regular cleaning to maintain your home's cleanliness and comfort. Flexible scheduling and dependable results every visit!"
               link="/locations/gilbert-az/housekeeping-services"
             >
-              <IconSprayBottle className="size-12 text-secondary" />
+              <IconSprayBottle className="size-12 text-primary" />
             </ServiceCard>
           </div>
         </div>
@@ -286,11 +286,11 @@ export default function Home() {
           <h2 className="text-3xl text-foreground font-bold mb-4">Learn More About Our Services</h2>
           <p className="max-w-2xl text-muted-foreground">
             Explore our full range of cleaning services:{" "}
-            <Link href="/services/house-cleaning" className="underline text-secondary">Standard Cleaning</Link>,{" "}
-            <Link href="/services/deep-cleaning" className="underline text-secondary">Deep Cleaning</Link>,{" "}
-            <Link href="/services/move-cleaning" className="underline text-secondary">Move-in/Move-out Cleaning</Link>, and{" "}
-            <Link href="/services/airbnb-cleaning" className="underline text-secondary">Airbnb Cleaning</Link>.{" "}
-            View our <Link href="/cleaning-checklist" className="underline text-secondary">cleaning checklist</Link> to see what each service includes.
+            <Link href="/services/house-cleaning" className="underline text-primary">Standard Cleaning</Link>,{" "}
+            <Link href="/services/deep-cleaning" className="underline text-primary">Deep Cleaning</Link>,{" "}
+            <Link href="/services/move-cleaning" className="underline text-primary">Move-in/Move-out Cleaning</Link>, and{" "}
+            <Link href="/services/airbnb-cleaning" className="underline text-primary">Airbnb Cleaning</Link>.{" "}
+            View our <Link href="/cleaning-checklist" className="underline text-primary">cleaning checklist</Link> to see what each service includes.
           </p>
         </div>
         {/* FAQ SECTION - Start */}

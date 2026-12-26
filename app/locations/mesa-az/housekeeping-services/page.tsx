@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "What do dependable housekeeping services in Mesa, AZ include?",
     answer:
-      "Dependable housekeeping services in Mesa, AZ include thorough dusting, vacuuming, mopping, bathroom disinfection, kitchen cleaning, and detailed surface care. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-secondary'>Sun Valley Cleaners</a> customizes each session to fit your household&apos;s specific needs.",
+      "Dependable housekeeping services in Mesa, AZ include thorough dusting, vacuuming, mopping, bathroom disinfection, kitchen cleaning, and detailed surface care. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-primary'>Sun Valley Cleaners</a> customizes each session to fit your household&apos;s specific needs.",
   },
   {
     question:
@@ -58,7 +58,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -98,14 +98,14 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Personalized Cleaning Routines in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Mesa,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Mesa, AZ
                     </a>:</b> Our dependable housekeeping
@@ -116,7 +116,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Convenient Scheduling Options:</b> We work around busy Mesa
@@ -127,7 +127,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Vetted and Trained Professionals:</b> Our housekeepers
@@ -169,7 +169,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Manage Desert Dust Buildup:</b> Mesa&apos;s arid climate
@@ -180,7 +180,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Free Up Your Weekends:</b> Professional housekeeping
@@ -191,7 +191,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Preserve Home Condition:</b> Regular housekeeping prevents

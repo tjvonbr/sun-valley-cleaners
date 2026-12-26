@@ -57,7 +57,7 @@ export default function Home() {
               At{" "}
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -91,7 +91,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 mr-3 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 mr-3 text-primary" />
                   </div>
 
                   <p className="text-lg text-foreground font-semibold">
@@ -100,7 +100,7 @@ export default function Home() {
                     <a
                       href="https://en.wikipedia.org/wiki/Paradise_Valley,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Paradise Valley, AZ
                     </a>
@@ -110,7 +110,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 mr-3 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 mr-3 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Professional and Respectful Staff:</b> Our trained
@@ -120,7 +120,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start w-full">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 mr-3 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 mr-3 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Tailored Cleaning for Paradise Valley Homes:</b> We tackle dust
@@ -163,7 +163,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Combating Desert Dust:</b> Paradise Valley homes are regularly
@@ -174,7 +174,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Healthier Living Conditions:</b> Regular house cleaning
@@ -185,7 +185,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Boosting Home Value:</b> A clean, well-maintained
@@ -222,41 +222,41 @@ export default function Home() {
               title="Standard Cleaning"
               description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
             >
-              <IconSprayBottle className="size-12 text-secondary" />
+              <IconSprayBottle className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Deep Cleaning"
               description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/paradise-valley-az/deep-cleaning"
             >
-              <IconOven className="size-12 text-secondary" />
+              <IconOven className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Move In/Out Cleaning"
               description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/paradise-valley-az/move-in-move-out-cleaning"
             >
-              <IconBoxOpen className="size-12 text-secondary" />
+              <IconBoxOpen className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Event Cleaning"
               description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
             >
-              <IconEvent className="size-12 text-secondary" />
+              <IconEvent className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Commercial Service"
               description="Our standard cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/paradise-valley-az/commercial-cleaning"
             >
-              <IconBed className="size-12 text-secondary" />
+              <IconBed className="size-12 text-primary" />
             </ServiceCard>
             <ServiceCard
               title="Airbnb Cleaning Service"
               description="Our airbnb cleaning package includes dusting, vacuuming, sweeping, and mopping of common areas, plus a thorough cleaning and sanitizing of your kitchen and bathrooms. Keep your home fresh and tidy with our regular maintenance service!"
               link="/locations/paradise-valley-az/airbnb-cleaning"
             >
-              <IconBed className="size-12 text-secondary" />
+              <IconBed className="size-12 text-primary" />
             </ServiceCard>
           </div>
         </div>
@@ -267,11 +267,11 @@ export default function Home() {
           <h2 className="text-3xl text-foreground font-bold mb-4">Learn More About Our Services</h2>
           <p className="max-w-2xl text-muted-foreground">
             Explore our full range of cleaning services:{" "}
-            <Link href="/services/house-cleaning" className="underline text-secondary">Standard Cleaning</Link>,{" "}
-            <Link href="/services/deep-cleaning" className="underline text-secondary">Deep Cleaning</Link>,{" "}
-            <Link href="/services/move-cleaning" className="underline text-secondary">Move-in/Move-out Cleaning</Link>, and{" "}
-            <Link href="/services/airbnb-cleaning" className="underline text-secondary">Airbnb Cleaning</Link>.{" "}
-            View our <Link href="/cleaning-checklist" className="underline text-secondary">cleaning checklist</Link> to see what each service includes.
+            <Link href="/services/house-cleaning" className="underline text-primary">Standard Cleaning</Link>,{" "}
+            <Link href="/services/deep-cleaning" className="underline text-primary">Deep Cleaning</Link>,{" "}
+            <Link href="/services/move-cleaning" className="underline text-primary">Move-in/Move-out Cleaning</Link>, and{" "}
+            <Link href="/services/airbnb-cleaning" className="underline text-primary">Airbnb Cleaning</Link>.{" "}
+            View our <Link href="/cleaning-checklist" className="underline text-primary">cleaning checklist</Link> to see what each service includes.
           </p>
         </div>
         {/* FAQ SECTION - Start */}

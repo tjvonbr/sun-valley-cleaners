@@ -57,7 +57,7 @@ export default function CleaningChecklistPage() {
           </p>
           <a
             href="/book-appointment"
-            className="inline-block bg-secondary text-white font-bold px-8 py-3 rounded-lg hover:bg-secondary/90 transition-colors"
+            className="inline-block bg-primary text-primary-foreground font-bold px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors"
           >
             Book a Cleaning
           </a>

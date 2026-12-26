@@ -50,7 +50,7 @@ export default function Home() {
             <p className="text-muted-foreground lg:text-lg">
               <a
                 href="https://www.sunvalleycleaners.com/"
-                className="underline text-secondary"
+                className="underline text-primary"
                 target="_blank"
               >
                 Sun Valley Cleaners
@@ -89,7 +89,7 @@ export default function Home() {
 
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Dependable Scheduling:</b> We coordinate cleanings around
                     your guest calendar to ensure timely turnovers and seamless
@@ -98,7 +98,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Trained Local Professionals:</b> Each of our
                     Chandler-based cleaners is vetted and trained to follow
@@ -108,7 +108,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Flexible Cleaning Packages:</b> Choose from one-time,
                     weekly, or after-checkout cleaning options tailored to your
@@ -148,14 +148,14 @@ export default function Home() {
 
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Improves Guest Experience:</b> Reliable Airbnb cleaning
                     in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Chandler,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Chandler, AZ
                     </a>{" "}
@@ -166,7 +166,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Supports Faster Turnovers:</b> Our process streamlines
                     check-out to check-in transitions, allowing you to accept
@@ -175,7 +175,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-2">
-                  <IconCircleCheck className="w-5 h-5 text-secondary mt-1" />
+                  <IconCircleCheck className="w-5 h-5 text-primary mt-1" />
                   <p className="text-lg text-foreground font-semibold">
                     <b>Prevents Wear and Tear:</b> Regular professional cleaning
                     preserves furniture, flooring, and fixtures, extending your

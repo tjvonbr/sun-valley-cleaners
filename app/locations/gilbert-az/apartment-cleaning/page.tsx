@@ -36,7 +36,7 @@ const faqs = [
     question:
       "How detailed is your apartment cleaning service in Gilbert, AZ?",
     answer:
-      "Our apartment cleaning in Gilbert, AZ goes beyond surface cleaning. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-secondary'>Sun Valley Cleaners</a> addresses baseboards, light fixtures, vents, and hidden corners that standard cleaning often misses.",
+      "Our apartment cleaning in Gilbert, AZ goes beyond surface cleaning. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-primary'>Sun Valley Cleaners</a> addresses baseboards, light fixtures, vents, and hidden corners that standard cleaning often misses.",
   },
   {
     question:
@@ -92,7 +92,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Comprehensive Room-by-Room Cleaning:</b> Our thorough
@@ -103,14 +103,14 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Attention to Overlooked Areas in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Gilbert,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Gilbert, AZ
                     </a>:</b> We clean spots most services miss—behind
@@ -121,7 +121,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Professional-Grade Equipment:</b> We use advanced
@@ -163,7 +163,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Eliminates Hidden Dirt and Bacteria:</b> Gilbert
@@ -174,7 +174,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Extends the Life of Fixtures:</b> Regular thorough
@@ -185,7 +185,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Creates a Refreshing Living Space:</b> A thoroughly

@@ -28,7 +28,7 @@ export default function ServiceAreasSection({
           <Link
             key={area.href}
             href={area.href}
-            className="underline text-secondary font-semibold"
+            className="underline text-primary font-semibold"
           >
             {area.name}
           </Link>

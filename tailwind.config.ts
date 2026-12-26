@@ -19,6 +19,8 @@ const config = {
     },
     extend: {
       colors: {
+        terracotta: "hsl(var(--terracotta) / <alpha-value>)",
+        mesquite: "hsl(var(--mesquite) / <alpha-value>)",
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
         ring: "hsl(var(--ring) / <alpha-value>)",
@@ -54,7 +56,8 @@ const config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-lora)", "Georgia", "serif"],
+        serif: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

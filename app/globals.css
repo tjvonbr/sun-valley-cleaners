@@ -4,33 +4,39 @@
 
 @layer base {
   :root {
-    --background: 37.1 46.3% 95.4%;
-    --foreground: 25.1 56.5% 15.6%;
+    /* Sun Valley brand palette
+       Caliche #FBF4EA · Red Rock #9E3D26 · Adobe #E3AE8C
+       Terracotta #C4643F · Mesquite #3B211A · Saguaro #56654A */
+    --background: 35.3 68% 95.1%;
+    --foreground: 12.7 38.8% 16.7%;
 
-    --card: 38.4 100% 97.9%;
-    --card-foreground: 25.1 56.5% 15.6%;
+    --card: 36 75% 97.6%;
+    --card-foreground: 12.7 38.8% 16.7%;
 
-    --popover: 38.4 100% 97.9%;
-    --popover-foreground: 25.1 56.5% 15.6%;
+    --popover: 36 75% 97.6%;
+    --popover-foreground: 12.7 38.8% 16.7%;
 
-    --primary: 20.1 62.7% 41.8%;
-    --primary-foreground: 37.1 46.3% 95.4%;
+    --primary: 11.5 61.2% 38.4%;
+    --primary-foreground: 35.3 68% 95.1%;
 
-    --secondary: 37 32% 87%;
-    --secondary-foreground: 25.1 56.5% 15.6%;
+    --secondary: 23.4 60.8% 72%;
+    --secondary-foreground: 12.7 38.8% 16.7%;
 
-    --muted: 37.1 21.4% 80.5%;
-    --muted-foreground: 26.5 20.9% 37.9%;
+    --muted: 26 55% 90%;
+    --muted-foreground: 13 25% 30%;
 
-    --accent: 90 21% 51%;
-    --accent-foreground: 25.1 56.5% 15.6%;
+    --accent: 93.3 15.4% 34.3%;
+    --accent-foreground: 35.3 68% 95.1%;
 
-    --destructive: 357.2 100% 45.3%;
-    --destructive-foreground: 37.1 46.3% 95.4%;
+    --terracotta: 16.7 53% 50.8%;
+    --mesquite: 12.7 38.8% 16.7%;
 
-    --border: 31.4 28.2% 76.7%;
-    --input: 31.4 28.2% 76.7%;
-    --ring: 20.1 62.7% 41.8%;
+    --destructive: 0 65% 42%;
+    --destructive-foreground: 35.3 68% 95.1%;
+
+    --border: 25 45% 82%;
+    --input: 25 45% 82%;
+    --ring: 11.5 61.2% 38.4%;
 
     --radius: 0.625rem;
   }
@@ -79,6 +85,8 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-outfit), var(--font-inter), sans-serif;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 }

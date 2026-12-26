@@ -26,7 +26,7 @@ export default function AlsoAvailableSection({
           <Link
             key={area.href}
             href={area.href}
-            className="underline text-secondary font-semibold"
+            className="underline text-primary font-semibold"
           >
             {area.name}
           </Link>
@@ -40,7 +40,7 @@ export default function AlsoAvailableSection({
               <span key={service.href}>
                 <Link
                   href={service.href}
-                  className="underline text-secondary"
+                  className="underline text-primary"
                 >
                   {service.name}
                 </Link>

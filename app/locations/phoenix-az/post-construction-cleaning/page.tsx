@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "What does comprehensive post construction cleaning in Phoenix, AZ include?",
     answer:
-      "Comprehensive post construction cleaning in Phoenix, AZ includes debris removal, fine dust elimination, surface sanitization, window cleaning, and floor finishing. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-secondary'>Sun Valley Cleaners</a> ensures your newly constructed or renovated space is move-in ready.",
+      "Comprehensive post construction cleaning in Phoenix, AZ includes debris removal, fine dust elimination, surface sanitization, window cleaning, and floor finishing. <a href='https://www.sunvalleycleaners.com/' target='_blank' class='underline text-primary'>Sun Valley Cleaners</a> ensures your newly constructed or renovated space is move-in ready.",
   },
   {
     question:
@@ -92,7 +92,7 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Full Debris and Dust Removal:</b> Our comprehensive post
@@ -104,7 +104,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Surface Protection and Care:</b> We understand new
@@ -115,7 +115,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Builder and Contractor Partnerships:</b> We work with
@@ -157,14 +157,14 @@ export default function Home() {
               <div className="flex flex-col items-start space-y-4">
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Protects Indoor Air Quality in{" "}
                     <a
                       href="https://en.wikipedia.org/wiki/Phoenix,_Arizona"
                       target="_blank"
-                      className="underline text-secondary"
+                      className="underline text-primary"
                     >
                       Phoenix, AZ
                     </a>:</b> Construction dust contains harmful particles that
@@ -175,7 +175,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Reveals True Craftsmanship:</b> Construction residue
@@ -186,7 +186,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-start space-x-2">
                   <div className="flex-shrink-0 pt-1">
-                    <IconCircleCheck className="w-5 h-5 text-secondary" />
+                    <IconCircleCheck className="w-5 h-5 text-primary" />
                   </div>
                   <p className="text-lg text-foreground font-semibold">
                     <b>Prevents Long-Term Damage:</b> Construction dust and

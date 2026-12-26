@@ -1,0 +1,35 @@
+"use client";
+
+import { useEffect } from "react";
+
+const STYLE_ATTR = "data-reviews-theme";
+
+// Featurable renders its widget inside an open shadow root, so page CSS can't
+// reach it. This watches for the widget and injects brand-colour overrides.
+const CSS = `
+  .summary-bar__btn { background-color: #9E3D26 !important; color: #FBF4EA !important; }
+  .summary-bar__btn:hover { background-color: #C4643F !important; }
+`;
+
+export default function ReviewsTheme({ widgetId }: { widgetId: string }) {
+  useEffect(() => {
+    const container = document.getElementById(widgetId);
+    if (!container) return;
+
+    const apply = () => {
+      const root = container.querySelector<HTMLElement>(".shadow-wrapper")?.shadowRoot;
+      if (!root || root.querySelector(`style[${STYLE_ATTR}]`)) return;
+      const style = document.createElement("style");
+      style.setAttribute(STYLE_ATTR, "");
+      style.textContent = CSS;
+      root.appendChild(style);
+    };
+
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(container, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [widgetId]);
+
+  return null;
+}
