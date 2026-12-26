@@ -15,6 +15,7 @@ export const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
   "book-appointment",
   "cleaning-checklist",
   "contact",
+  "first-clean",
   "locations",
   "privacy-policy",
   "services",

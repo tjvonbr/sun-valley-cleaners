@@ -3,6 +3,8 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import HideOnLanding from "@/components/hide-on-landing";
+import MetaPixel from "@/components/meta-pixel";
 import { cn } from "@/lib/utils";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
@@ -21,9 +23,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={cn(dmSans.className, dmSans.variable, fraunces.variable)}>
-        <Header />
+        <HideOnLanding>
+          <Header />
+        </HideOnLanding>
         {children}
-        <Footer />
+        <HideOnLanding>
+          <Footer />
+        </HideOnLanding>
+        <MetaPixel />
       </body>
     </html>
   );

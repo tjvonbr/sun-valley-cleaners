@@ -8,14 +8,19 @@ export function escapeSlack(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// Posts to the hiring channel unless another `channel` is given. Returns whether Slack
+// accepted the message.
 // `text` is the plain-text fallback used for notifications and clients that
 // can't render blocks; `blocks` is the rich layout shown in the channel.
-export async function postSlackMessage(text: string, blocks?: unknown[]): Promise<void> {
+export async function postSlackMessage(
+  text: string,
+  blocks?: unknown[],
+  channel = process.env.SLACK_HIRING_CHANNEL_ID,
+): Promise<boolean> {
   const token = process.env.SLACK_APP_TRACKER_BOT_TOKEN;
-  const channel = process.env.SLACK_HIRING_CHANNEL_ID;
   if (!token || !channel) {
     console.warn("Slack not configured; skipping message");
-    return;
+    return false;
   }
 
   try {
@@ -31,7 +36,9 @@ export async function postSlackMessage(text: string, blocks?: unknown[]): Promis
     // Slack returns HTTP 200 with { ok: false, error } for most failures.
     const data = await res.json();
     if (!data.ok) console.error("Slack message failed:", data.error);
+    return Boolean(data.ok);
   } catch (error) {
     console.error("Slack message threw:", error);
+    return false;
   }
 }
