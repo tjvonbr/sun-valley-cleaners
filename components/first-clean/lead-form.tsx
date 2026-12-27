@@ -268,6 +268,16 @@ export default function LeadForm() {
             ))}
           </Select>
         </Field>
+        <Field name="notes" label="Anything you'd like us to know? (optional)">
+          <textarea
+            id="notes"
+            name="notes"
+            rows={3}
+            maxLength={1000}
+            className={cn(inputClass, "h-auto py-2")}
+          />
+        </Field>
+
         {/* Honeypot: hidden from people, filled in by bots. */}
         <div aria-hidden className="absolute -left-[9999px]">
           <input name="fax_number" tabIndex={-1} autoComplete="off" />
