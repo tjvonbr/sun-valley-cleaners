@@ -116,6 +116,7 @@ export async function POST(request: Request) {
   ) as Record<(typeof TRACKING_KEYS)[number], string>;
 
   const { firstName, lastName } = lead;
+  const notes = text(body.notes, 1000);
   const phone = normalizePhone(lead.phone);
   const city = lead.city === OTHER_CITY ? lead.otherCity : lead.city;
   const frequency = FREQUENCIES.find((f) => f.value === lead.frequency)!.label;
@@ -135,7 +136,7 @@ export async function POST(request: Request) {
     "Start timing": lead.start,
     Notes: `Offer: 50% off first clean, 6-month agreement (/first-clean)${
       lead.city === OTHER_CITY ? `\nCity: ${city}` : ""
-    }`,
+    }${notes ? `\nFrom the customer: ${notes}` : ""}`,
     "UTM source": tracking.utm_source,
     "UTM campaign": tracking.utm_campaign,
     "UTM content": tracking.utm_content,
@@ -149,6 +150,7 @@ export async function POST(request: Request) {
     `City: ${city}`,
     `How often: ${frequency}`,
     `Start: ${lead.start}`,
+    `Notes: ${notes || "—"}`,
     ...TRACKING_KEYS.map((key) => `${key}: ${tracking[key] || "—"}`),
   ].join("\n");
 
