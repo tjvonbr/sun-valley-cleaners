@@ -407,70 +407,74 @@ const checklistData: RoomChecklist[] = [
   },
 ];
 
+const cleanTypes = [
+  { key: "standard", label: "Standard", suffix: " Clean" },
+  { key: "deep", label: "Deep", suffix: " Clean" },
+  { key: "moveInOut", label: "Move In/Out", suffix: "" },
+] as const;
+
 export default function CleaningChecklist() {
   const [activeTab, setActiveTab] = useState(0);
+  const room = checklistData[activeTab];
 
   return (
-    <div className="w-full max-w-4xl mx-auto">
+    <div className="w-full">
       {/* Tabs */}
-      <div className="flex flex-wrap justify-center gap-2 mb-8">
-        {checklistData.map((room, index) => (
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {checklistData.map((r, index) => (
           <button
-            key={room.name}
+            key={r.name}
+            type="button"
             onClick={() => setActiveTab(index)}
-            className={`px-6 py-2 rounded-full font-medium transition-colors text-white ${
+            aria-pressed={activeTab === index}
+            className={`h-12 rounded-md border font-semibold transition-colors ${
               activeTab === index
-                ? "border-2 border-secondary"
-                : "border-2 border-transparent hover:border-secondary/50"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "bg-card text-foreground hover:border-primary"
             }`}
           >
-            {room.name}
+            {r.name}
           </button>
         ))}
       </div>
 
       {/* Table */}
-      <div className="bg-card rounded-lg shadow-lg overflow-hidden">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b">
-              <th className="text-left py-4 px-6 font-medium text-muted-foreground"></th>
-              <th className="py-4 px-3 font-medium text-primary text-center text-sm">
-                Standard Clean
+      <div className="overflow-hidden rounded-lg border bg-card">
+        <table className="w-full text-sm sm:text-base">
+          <caption className="sr-only">{room.name} checklist</caption>
+          <thead className="bg-secondary text-secondary-foreground">
+            <tr>
+              <th scope="col" className="px-3 py-3 text-left font-semibold sm:px-5">
+                Task
               </th>
-              <th className="py-4 px-3 font-medium text-primary text-center text-sm">
-                Deep Clean
-              </th>
-              <th className="py-4 px-3 font-medium text-primary text-center text-sm">
-                Move In/Out
-              </th>
+              {cleanTypes.map((type) => (
+                <th
+                  key={type.key}
+                  scope="col"
+                  className="w-[4.25rem] px-1 py-3 text-center text-xs font-semibold sm:w-32 sm:text-sm"
+                >
+                  {type.label}
+                  <span className="hidden sm:inline">{type.suffix}</span>
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
-            {checklistData[activeTab].items.map((item, index) => (
-              <tr key={index} className="border-b last:border-b-0">
-                <td className="py-4 px-6 text-muted-foreground">{item.task}</td>
-                <td className="py-4 px-3 text-center">
-                  {item.standard ? (
-                    <Check className="inline-block w-5 h-5 text-green-500" />
-                  ) : (
-                    <X className="inline-block w-5 h-5 text-red-500" />
-                  )}
-                </td>
-                <td className="py-4 px-3 text-center">
-                  {item.deep ? (
-                    <Check className="inline-block w-5 h-5 text-green-500" />
-                  ) : (
-                    <X className="inline-block w-5 h-5 text-red-500" />
-                  )}
-                </td>
-                <td className="py-4 px-3 text-center">
-                  {item.moveInOut ? (
-                    <Check className="inline-block w-5 h-5 text-green-500" />
-                  ) : (
-                    <X className="inline-block w-5 h-5 text-red-500" />
-                  )}
-                </td>
+            {room.items.map((item) => (
+              <tr key={item.task} className="border-b last:border-b-0">
+                <th scope="row" className="px-3 py-3 text-left font-normal sm:px-5">
+                  {item.task}
+                </th>
+                {cleanTypes.map((type) => (
+                  <td key={type.key} className="px-1 py-3 text-center">
+                    {item[type.key] ? (
+                      <Check aria-hidden className="inline-block h-5 w-5 text-primary" strokeWidth={3} />
+                    ) : (
+                      <X aria-hidden className="inline-block h-4 w-4 text-muted-foreground/40" />
+                    )}
+                    <span className="sr-only">{item[type.key] ? "Included" : "Not included"}</span>
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
