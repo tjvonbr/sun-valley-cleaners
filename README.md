@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Lead dashboard
+
+The dashboard at `https://app.sunvalleycleaners.com` lists the leads in the Airtable Leads table. Only approved people with a
+`@sunvalleycleaners.com` Google account can sign in. It is the `/dashboard` route of
+this app; `next.config.mjs` sends each hostname to the right half of the site. Add `app.sunvalleycleaners.com` to this
+project's domains in Vercel, set these for Production, then redeploy:
+
+- `DASHBOARD_ALLOWED_EMAILS`: approved emails, separated by commas. Edit it and redeploy to add or remove someone.
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from a Google Cloud OAuth client of type "Web application" with the
+  redirect URI `https://app.sunvalleycleaners.com/api/auth/callback/google`.
+- `NEXTAUTH_SECRET`: a long random string (`openssl rand -base64 32`).
+- `NEXTAUTH_URL`: `https://app.sunvalleycleaners.com`
+
+It also uses the existing `AIRTABLE_TOKEN`, `AIRTABLE_LEADS_BASE_ID` and `AIRTABLE_LEADS_TABLE_ID`. The token needs the
+`data.records:read` and `data.records:write` scopes.
