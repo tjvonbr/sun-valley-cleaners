@@ -64,7 +64,14 @@ a number that opted out, already booked or is getting the texts now.
 - `QUO_API_KEY` and `QUO_PHONE_NUMBER_ID` (starts with `PN`): the Quo account and number that send.
 - `QUO_WEBHOOK_SECRET`: from a Quo webhook to `https://www.sunvalleycleaners.com/api/quo-webhook` subscribed to
   `message.received`, `message.optedout` and `call.completed`. Without it, replies don't stop the texts.
-- `CRON_SECRET`: a long random string. The job in `vercel.json` runs every 5 minutes, which needs Vercel Pro.
+- `CRON_SECRET`: a long random string. It protects `/api/cron/follow-up`, the job that sends due texts.
+
+**Nothing runs that job yet.** It should run every 5 minutes, which needs Vercel Pro (the free plan rejects the
+deployment). Once on Pro, add this `vercel.json`:
+
+```json
+{ "crons": [{ "path": "/api/cron/follow-up", "schedule": "*/5 * * * *" }] }
+```
 
 The Airtable Leads table needs these fields: Follow-up (Active, Stopped, Finished), Follow-up texts sent, Last
 follow-up text and Follow-up note.
