@@ -16,19 +16,27 @@ const OPENS = 9; // 9 AM to 7 PM Arizona time
 const CLOSES = 19;
 
 // Plain keyboard characters only: a curly quote or accent more than doubles what Quo charges.
-// The form's offer is the only one these leads saw, so Day 5 repeats it with its conditions.
+// These send automatically, so they can't claim open slots or limited spots nobody has checked.
 const TEXTS: ReadonlyArray<(name: string) => string> = [
+  // 1. Confirm receipt
   (name) =>
-    `Hi ${name}, it's Sun Valley Cleaners. Thanks for your cleaning request! Is now a good time for a quick call, or is later today better? Reply STOP to opt out.`,
-  (name) => `Hi ${name}, it's Sun Valley Cleaners. Would a morning or an afternoon work better for your first clean?`,
+    `Hi ${name}, it's Sun Valley Cleaners. We got your cleaning request, thank you! When's a good time for a quick call? Reply STOP to opt out.`,
+  // 2. Invite to book
   (name) =>
-    `Hi ${name}, is anything holding you up on the cleaning? If it's price, timing, or what's included, tell me which and I'll see what I can do.`,
-  (name) => `Hi ${name}, what's the one cleaning job you'd most like off your list? We can start there.`,
+    `Hi ${name}, it's Sun Valley Cleaners. Ready to book your first clean? Tell me a day you'd like, morning or afternoon, and I'll check the schedule.`,
+  // 3. Gentle urgency
   (name) =>
-    `Hi ${name}, your 50% off is still open. It covers your first clean when you book recurring service with a 6-month agreement. Want the details?`,
-  (name) => `Hi ${name}, would every other week or once a month suit you better? I can price both.`,
+    `Hi ${name}, the sooner we pick a day, the better your chance of getting the time you want. What day should I check for you?`,
+  // 4. Remove friction
   (name) =>
-    `Hi ${name}, this is my last daily text. If you'd still like help with the cleaning, reply here any time. Reply STOP to opt out.`,
+    `Hi ${name}, no call needed if you'd rather text. Send me your number of bedrooms and bathrooms and I'll work up a price.`,
+  // 5. Quick yes/no
+  (name) => `Hi ${name}, quick question: do you still want help with the cleaning? A yes or no is fine.`,
+  // 6. Openings next week
+  (name) => `Hi ${name}, want me to check our openings for next week? Tell me which day is best and I'll see what we have.`,
+  // 7. Graceful close
+  (name) =>
+    `Hi ${name}, I don't want to crowd your phone, so this is my last daily text. If you'd like a clean later, just reply here. Reply STOP to opt out.`,
 ];
 
 /** The text at `index` (0 to 6), addressed to the lead. */
