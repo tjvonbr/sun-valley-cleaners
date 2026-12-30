@@ -4,6 +4,7 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 
 export interface Lead {
   id: string;
+  firstName: string;
   name: string;
   phone: string;
   email: string;
@@ -15,4 +16,11 @@ export interface Lead {
   notes: string;
   receivedAt: string | null;
   optedOut: boolean;
+  hasConsent: boolean;
+  followUp: {
+    state: "Active" | "Stopped" | "Finished" | null;
+    textsSent: number;
+    lastTextAt: string | null;
+    note: string;
+  };
 }

@@ -50,3 +50,21 @@ project's domains in Vercel, set these for Production, then redeploy:
 
 It also uses the existing `AIRTABLE_TOKEN`, `AIRTABLE_LEADS_BASE_ID` and `AIRTABLE_LEADS_TABLE_ID`. The token needs the
 `data.records:read` and `data.records:write` scopes.
+
+## Automatic follow-up texts
+
+People who send the `/first-clean` form get up to 7 daily texts through Quo. The wording and timing are in
+`lib/follow-up.ts`. The first goes out about 5 minutes after the form, between 9 AM and 7 PM Arizona time. A reply, an
+opt-out, a call of a minute or more, a Won or Lost status, or the dashboard's Stop button ends them. A text that fails
+to send ends them too and alerts the leads Slack channel. Older leads and other sources are never enrolled, and neither is
+a number that opted out, already booked or is getting the texts now.
+
+- `FOLLOW_UP_MODE`: `test`, `live` or `off`. Leaving it out also means off.
+- `FOLLOW_UP_TEST_PHONES`: in test mode, the only numbers that can be texted, separated by commas.
+- `QUO_API_KEY` and `QUO_PHONE_NUMBER_ID` (starts with `PN`): the Quo account and number that send.
+- `QUO_WEBHOOK_SECRET`: from a Quo webhook to `https://www.sunvalleycleaners.com/api/quo-webhook` subscribed to
+  `message.received`, `message.optedout` and `call.completed`. Without it, replies don't stop the texts.
+- `CRON_SECRET`: a long random string. The job in `vercel.json` runs every 5 minutes, which needs Vercel Pro.
+
+The Airtable Leads table needs these fields: Follow-up (Active, Stopped, Finished), Follow-up texts sent, Last
+follow-up text and Follow-up note.

@@ -1,5 +1,5 @@
 import "server-only";
-import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/lib/lead-status";
+import { LEAD_STATUSES, type Lead } from "@/lib/lead-status";
 
 // Reads and updates the Airtable Leads table for the dashboard.
 // Env: AIRTABLE_TOKEN (scopes data.records:read and data.records:write),
@@ -19,11 +19,17 @@ const FIELDS = [
   "Notes",
   "Lead generated on",
   "Opted out of marketing campaigns?",
+  "Consent record",
+  "Follow-up",
+  "Follow-up texts sent",
+  "Last follow-up text",
+  "Follow-up note",
 ] as const;
 
 const MAX_PAGES = 20; // 2,000 leads
 
-type Fields = Partial<Record<(typeof FIELDS)[number], unknown>>;
+type FieldName = (typeof FIELDS)[number];
+type Fields = Partial<Record<FieldName, unknown>>;
 
 async function airtable(path: string, init: RequestInit = {}) {
   const token = process.env.AIRTABLE_TOKEN;
@@ -45,8 +51,10 @@ const str = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
 function toLead(id: string, f: Fields): Lead {
   const status = LEAD_STATUSES.find((s) => s === f.Status) ?? null;
+  const state = str(f["Follow-up"]);
   return {
     id,
+    firstName: str(f["First name"]),
     name: `${str(f["First name"])} ${str(f["Last name"])}`.trim() || "No name",
     phone: str(f.Phone),
     email: str(f.Email),
@@ -58,11 +66,18 @@ function toLead(id: string, f: Fields): Lead {
     notes: str(f.Notes),
     receivedAt: str(f["Lead generated on"]) || null,
     optedOut: f["Opted out of marketing campaigns?"] === "Yes",
+    hasConsent: Boolean(str(f["Consent record"])),
+    followUp: {
+      state: state === "Active" || state === "Stopped" || state === "Finished" ? state : null,
+      textsSent: typeof f["Follow-up texts sent"] === "number" ? f["Follow-up texts sent"] : 0,
+      lastTextAt: str(f["Last follow-up text"]) || null,
+      note: str(f["Follow-up note"]),
+    },
   };
 }
 
-/** Every lead, newest first. */
-export async function listLeads(): Promise<Lead[]> {
+/** Every lead, newest first, or only the ones getting automatic texts. */
+export async function listLeads({ activeOnly = false } = {}): Promise<Lead[]> {
   const leads: Lead[] = [];
   let offset: string | undefined;
   for (let page = 0; page < MAX_PAGES; page++) {
@@ -72,6 +87,7 @@ export async function listLeads(): Promise<Lead[]> {
       "sort[0][direction]": "desc",
     });
     FIELDS.forEach((field) => query.append("fields[]", field));
+    if (activeOnly) query.set("filterByFormula", "{Follow-up}='Active'");
     if (offset) query.set("offset", offset);
 
     const data = (await airtable(`?${query}`)) as {
@@ -86,6 +102,11 @@ export async function listLeads(): Promise<Lead[]> {
   return leads;
 }
 
-export async function updateLeadStatus(id: string, status: LeadStatus): Promise<void> {
-  await airtable(`/${id}`, { method: "PATCH", body: JSON.stringify({ fields: { Status: status } }) });
+export async function getLead(id: string): Promise<Lead> {
+  const record = (await airtable(`/${id}`)) as { id: string; fields: Fields };
+  return toLead(record.id, record.fields);
+}
+
+export async function updateLead(id: string, fields: Partial<Record<FieldName, string | number>>): Promise<void> {
+  await airtable(`/${id}`, { method: "PATCH", body: JSON.stringify({ fields }) });
 }

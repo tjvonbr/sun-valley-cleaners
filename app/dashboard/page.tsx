@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SignOutButton } from "@/components/dashboard/auth-buttons";
+import FollowUpStatus from "@/components/dashboard/follow-up-status";
 import StatusSelect from "@/components/dashboard/status-select";
 import { requireDashboardUser } from "@/lib/auth";
 import { LEAD_STATUSES, type Lead } from "@/lib/lead-status";
@@ -45,6 +46,7 @@ function LeadCard({ lead }: { lead: Lead }) {
         )}
         {lead.optedOut && <span className="text-destructive">Opted out of marketing</span>}
       </p>
+      <FollowUpStatus id={lead.id} name={lead.name} followUp={lead.followUp} />
       {lead.notes && (
         <details className="mt-2 text-sm">
           <summary className="cursor-pointer text-muted-foreground">Notes</summary>

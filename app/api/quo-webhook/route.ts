@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
+import { handleConversation, handleOptOut, handleReply } from "@/lib/follow-up-run";
 
 // Receives Quo (formerly OpenPhone) webhooks: messages, calls, contacts and tasks.
 // Deliveries are signed Standard Webhooks style: HMAC-SHA256 over
@@ -22,8 +23,23 @@ interface QuoEvent {
   createdAt: string;
   type: string;
   data: {
-    resource?: { id?: string; callId?: string; [key: string]: unknown };
-    context?: { orgId?: string; phoneNumberId?: string; conversationId?: string; [key: string]: unknown };
+    resource?: {
+      id?: string;
+      callId?: string;
+      text?: string;
+      status?: string;
+      duration?: number;
+      phoneNumber?: string;
+      [key: string]: unknown;
+    };
+    context?: {
+      orgId?: string;
+      phoneNumberId?: string;
+      conversationId?: string;
+      senderIdentifier?: string;
+      participants?: { external?: string[] };
+      [key: string]: unknown;
+    };
     links?: { quo?: string };
   };
 }
@@ -50,20 +66,34 @@ function isValidSignature(rawBody: string, headers: Headers, secret: string): bo
   });
 }
 
-// Placeholder for real handling. Throwing makes the route return a 500 so Quo retries.
+// Calls shorter than this are treated as voicemail or a hang-up, not a conversation.
+const CONVERSATION_SECONDS = 60;
+
+// Ends a lead's automatic texts when they reply, opt out or talk with us. Throwing makes the route return a 500 so Quo retries.
 // Only IDs and types are logged: payloads contain phone numbers and message text.
 async function handleEvent(event: QuoEvent): Promise<void> {
   const resourceId = event.data?.resource?.id ?? event.data?.resource?.callId ?? "unknown";
   console.log(`${TAG} ${event.type} resource=${resourceId} event=${event.id}`);
 
+  // Until follow-up texts are set up there's nothing to stop. "off" only pauses sending, so
+  // replies and opt-outs are still recorded then.
+  if (!process.env.FOLLOW_UP_MODE) return;
+
+  const { resource, context } = event.data ?? {};
   switch (event.type) {
     case "message.received":
-    case "call.missed":
+      if (context?.senderIdentifier) await handleReply(context.senderIdentifier, resource?.text ?? "");
+      break;
+    case "message.optedout":
+      if (resource?.phoneNumber) await handleOptOut(resource.phoneNumber);
+      break;
     case "call.completed":
-    case "call.voicemail.completed":
-      // TODO: act on these (e.g. notify Slack about missed calls / new texts).
+      if (resource?.status === "answered" && (resource.duration ?? 0) >= CONVERSATION_SECONDS) {
+        for (const phone of context?.participants?.external ?? []) await handleConversation(phone);
+      }
       break;
     default:
+      // TODO: missed calls and voicemails (e.g. notify Slack).
       break;
   }
 }
