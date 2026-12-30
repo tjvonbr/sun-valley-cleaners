@@ -11,7 +11,7 @@ import {
   normalizePhone,
   validateLead,
 } from "@/lib/first-clean";
-import { enrollLead } from "@/lib/follow-up-run";
+import { enrollFormLead } from "@/lib/follow-up-run";
 import { sendLeadToMeta } from "@/lib/meta-capi";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { escapeSlack, postSlackMessage } from "@/lib/slack";
@@ -24,6 +24,7 @@ import { escapeSlack, postSlackMessage } from "@/lib/slack";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const TAG = "[first-clean]";
 
@@ -147,8 +148,6 @@ export async function POST(request: Request) {
     "Consent record": `${receivedAt}\n${CONSENT_TEXT}`,
   });
 
-  if (saved) await enrollLead(saved, phone);
-
   const summary = [
     `Name: ${firstName} ${lastName}`,
     `Phone: ${formatPhone(phone)}`,
@@ -179,7 +178,7 @@ export async function POST(request: Request) {
   const cookie = (name: string) =>
     request.headers.get("cookie")?.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))?.[1];
 
-  await sendLeadToMeta({
+  const toMeta = sendLeadToMeta({
     eventId,
     sourceUrl: text(request.headers.get("referer"), 2000) || new URL("/first-clean", request.url).href,
     phone,
@@ -191,6 +190,7 @@ export async function POST(request: Request) {
     fbc: cookie("_fbc") ?? (tracking.fbclid ? `fb.1.${Date.now()}.${tracking.fbclid}` : undefined),
     fbp: cookie("_fbp"),
   });
+  await Promise.all([toMeta, saved && enrollFormLead(saved, phone)]);
 
   return NextResponse.json({ ok: true, eventId });
 }

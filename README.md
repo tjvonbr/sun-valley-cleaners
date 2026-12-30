@@ -54,14 +54,14 @@ It also uses the existing `AIRTABLE_TOKEN`, `AIRTABLE_LEADS_BASE_ID` and `AIRTAB
 ## Automatic follow-up texts
 
 People who send the `/first-clean` form or call us get up to 7 daily texts through Quo. The wording and timing are in
-`lib/follow-up.ts`. The first goes out about 5 minutes after the form, between 9 AM and 7 PM Arizona time. A reply, an
-opt-out, a call of a minute or more, a Won or Lost status, or the dashboard's Stop button ends them. A text that fails
-to send ends them too and alerts the leads Slack channel. Older leads and other sources are never enrolled, and neither is
+`lib/follow-up.ts`. The first goes out as soon as the form comes in, or with the next daily job if that's outside 9 AM to
+7 PM Arizona time. A reply, an opt-out, a call of a minute or more, a Won or Lost status, or the dashboard's Stop button ends them. A text that fails
+to send ends them too and alerts the leads Slack channel. Older leads and other sources never get them, and neither is
 a number that opted out, already booked or is getting the texts now.
 
 **Callers** don't need a Consent record (Trevor's decision). A lead counts as a caller if its Source is Organic Inbound and
 Quo shows an incoming call from its number. The date is saved in Called us on, and texts stop 89 days after it. Callers
-added in the last day with the New lead status start the daily texts by themselves, an hour or more after the call.
+added in the last two days with the New lead status start the daily texts with the next daily job.
 
 **Quoted leads** get a slower set instead: 5 texts on Days 1, 3, 5, 8 and 14 after someone presses "Mark quoted" on the
 dashboard. The button ends any daily texts and sets Status to In progress and Reason to Quote sent. Texts only start if
@@ -74,12 +74,9 @@ the lead has a Consent record or is a caller, and the same things end them. Chan
   `message.received`, `message.optedout` and `call.completed`. Without it, replies don't stop the texts.
 - `CRON_SECRET`: a long random string. It protects `/api/cron/follow-up`, the job that sends due texts.
 
-**Nothing runs that job yet.** It should run every 5 minutes, which needs Vercel Pro (the free plan rejects the
-deployment). Once on Pro, add this `vercel.json`:
-
-```json
-{ "crons": [{ "path": "/api/cron/follow-up", "schedule": "*/5 * * * *" }] }
-```
+Vercel runs that job once a day (`vercel.json`), sometime between 10 and 11 AM Arizona time. That's the most the free plan
+allows. It sends everything except the first text to form leads. If a run is missed, the texts go out the next day instead,
+and a second run on the same day sends nothing new.
 
 The Airtable Leads table needs these fields: Follow-up (Active, Stopped, Finished), Follow-up texts sent, Last
 follow-up text, Follow-up note, Quoted on and Called us on (both date and time).

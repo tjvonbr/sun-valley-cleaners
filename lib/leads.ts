@@ -33,6 +33,7 @@ const MAX_PAGES = 20; // 2,000 leads
 
 type FieldName = (typeof FIELDS)[number];
 type Fields = Partial<Record<FieldName, unknown>>;
+export type LeadUpdate = Partial<Record<FieldName, string | number>>;
 
 async function airtable(path: string, init: RequestInit = {}) {
   const token = process.env.AIRTABLE_TOKEN;
@@ -112,6 +113,11 @@ export async function getLead(id: string): Promise<Lead> {
   return toLead(record.id, record.fields);
 }
 
-export async function updateLead(id: string, fields: Partial<Record<FieldName, string | number>>): Promise<void> {
+export async function updateLead(id: string, fields: LeadUpdate): Promise<void> {
   await airtable(`/${id}`, { method: "PATCH", body: JSON.stringify({ fields }) });
+}
+
+/** Updates up to 10 leads in one request, Airtable's limit. */
+export async function updateLeads(records: Array<{ id: string; fields: LeadUpdate }>): Promise<void> {
+  if (records.length) await airtable("", { method: "PATCH", body: JSON.stringify({ records }) });
 }

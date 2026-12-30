@@ -1,8 +1,8 @@
 import "server-only";
 import { normalizePhone } from "@/lib/first-clean";
-import { CALL_COUNTS_FOR, followUpText, nextStep } from "@/lib/follow-up";
+import { CALL_COUNTS_FOR, followUpText, isTextingTime, nextStep } from "@/lib/follow-up";
 import type { Lead } from "@/lib/lead-status";
-import { getLead, listLeads, updateLead } from "@/lib/leads";
+import { getLead, listLeads, updateLead, updateLeads, type LeadUpdate } from "@/lib/leads";
 import { lastIncomingCall, sendText } from "@/lib/quo";
 import { escapeSlack, postSlackMessage } from "@/lib/slack";
 
@@ -14,7 +14,13 @@ const TAG = "[follow-up]";
 // Trevor decided that people who call us themselves get the texts without a consent record.
 // Other sources (Google LSA, Thumbtack and so on) still need one, even if they called.
 const CALLER_SOURCE = "Organic Inbound";
-const DAY = 24 * 60 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
+// Callers added this recently start the daily texts: two days in case the job misses a run, plus an
+// hour because it can run up to an hour late.
+const NEW_CALLER = 49 * HOUR;
+
+const BATCH = 10; // the most Airtable updates in one request
+const CLAIM_WAIT = 2000;
 
 /** Whether automatic texts may go to this number in the current mode. */
 export function mayText(phone: string): boolean {
@@ -33,33 +39,41 @@ async function alertCloser(text: string): Promise<void> {
   if (channel) await postSlackMessage(escapeSlack(text), undefined, channel);
 }
 
-/** Starts the daily texts for a new lead, with the time of their call if that's why we may text them. Never throws. */
-export async function enrollLead(id: string, phone: string, calledAt?: string): Promise<void> {
+/** Whether someone with this number is already getting texts, opted out or booked. */
+async function isBlocked(id: string, phone: string): Promise<boolean> {
+  const number = normalizePhone(phone);
+  return (await listLeads()).some(
+    (l) =>
+      l.id !== id &&
+      normalizePhone(l.phone) === number &&
+      (l.followUp.state === "Active" || l.optedOut || l.status === "Won"),
+  );
+}
+
+/**
+ * Starts the daily texts for a lead who just sent the form. The first one goes out right away, or
+ * with the next daily job if it's too early or late to text. Never throws.
+ */
+export async function enrollFormLead(id: string, phone: string, now = new Date()): Promise<void> {
   if (!mayText(phone)) return;
   try {
-    // Someone who sends the form twice must not get two sets of texts, and someone who opted
-    // out or already booked must not get any.
-    const number = normalizePhone(phone);
-    const blocked = (await listLeads()).some(
-      (l) =>
-        l.id !== id &&
-        normalizePhone(l.phone) === number &&
-        (l.followUp.state === "Active" || l.optedOut || l.status === "Won"),
-    );
-    if (blocked) return;
+    if (await isBlocked(id, phone)) return;
+    const sendNow = isTextingTime(now);
+    // Saved as sent in the same step as Active, so the daily job can't also send it.
     await updateLead(id, {
       "Follow-up": "Active",
-      "Follow-up texts sent": 0,
-      ...(calledAt && { "Called us on": calledAt }),
+      "Follow-up texts sent": sendNow ? 1 : 0,
+      ...(sendNow && { "Last follow-up text": now.toISOString() }),
     });
+    if (sendNow) await sendRecorded(await getLead(id), 0);
   } catch (error) {
     console.error(`${TAG} Could not enroll ${id}:`, error);
   }
 }
 
-/** Starts the daily texts for callers added to Airtable in the last day. */
+/** Starts the daily texts for callers recently added to Airtable. */
 async function enrollCallers(now: Date, deadline: number): Promise<void> {
-  const since = new Date(now.getTime() - DAY);
+  const since = new Date(now.getTime() - NEW_CALLER);
   const callers = (await listLeads()).filter(
     (l) =>
       l.source === CALLER_SOURCE &&
@@ -74,9 +88,10 @@ async function enrollCallers(now: Date, deadline: number): Promise<void> {
     try {
       // The Source is typed in by hand, so the call itself has to be in Quo.
       const calledAt = await lastIncomingCall(normalizePhone(lead.phone), since);
-      if (calledAt) await enrollLead(lead.id, lead.phone, calledAt);
+      if (!calledAt || (await isBlocked(lead.id, lead.phone))) continue;
+      await updateLead(lead.id, { "Follow-up": "Active", "Follow-up texts sent": 0, "Called us on": calledAt });
     } catch (error) {
-      console.error(`${TAG} Could not check calls for ${lead.id}:`, error);
+      console.error(`${TAG} Could not enroll caller ${lead.id}:`, error);
     }
   }
 }
@@ -125,63 +140,89 @@ export async function markLeadQuoted(id: string): Promise<{ error?: string }> {
   return {};
 }
 
-async function processLead(id: string, now: Date): Promise<"sent" | "ended" | "failed" | null> {
-  // Read again right before acting, in case they replied or were stopped a moment ago.
-  const lead = await getLead(id);
-  if (lead.followUp.state !== "Active" || !mayText(lead.phone)) return null;
-
-  const step = nextStep(lead, now);
-  if (step.type === "wait") return null;
-  if (step.type === "finish") {
-    await updateLead(id, { "Follow-up": "Finished", "Follow-up note": "All texts sent, no reply" });
-    return "ended";
-  }
-  if (step.type === "stop") {
-    await updateLead(id, { "Follow-up": "Stopped", "Follow-up note": step.note });
-    return "ended";
-  }
-
-  // Recorded before sending: if something breaks in between, a text is skipped, never repeated.
-  await updateLead(id, {
-    "Follow-up texts sent": step.index + 1,
-    "Last follow-up text": now.toISOString(),
-    "Follow-up note": "",
-  });
+/** Sends a text that is already recorded as sent. If it fails, stops the lead's texts and tells the closer. */
+async function sendRecorded(lead: Lead, index: number): Promise<"sent" | "failed"> {
   try {
-    await sendText(normalizePhone(lead.phone), followUpText(lead, step.index));
+    await sendText(normalizePhone(lead.phone), followUpText(lead, index));
     return "sent";
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown error";
-    console.error(`${TAG} Text ${step.index + 1} to ${id} failed:`, reason);
-    await updateLead(id, { "Follow-up": "Stopped", "Follow-up note": `Text ${step.index + 1} failed: ${reason}` });
-    await alertCloser(`⚠️ Follow-up text ${step.index + 1} to ${lead.name} didn't send (${reason}). Their texts are stopped.`);
+    console.error(`${TAG} Text ${index + 1} to ${lead.id} failed:`, reason);
+    await updateLead(lead.id, { "Follow-up": "Stopped", "Follow-up note": `Text ${index + 1} failed: ${reason}` });
+    await alertCloser(`⚠️ Follow-up text ${index + 1} to ${lead.name} didn't send (${reason}). Their texts are stopped.`);
     return "failed";
   }
 }
 
-/** Sends every text that is due. Called by the scheduled job. */
+const activeLeads = async () => new Map((await listLeads({ activeOnly: true })).map((l) => [l.id, l]));
+
+/** Handles up to 10 leads: ends the texts that should end and sends the ones that are due. */
+async function processBatch(ids: string[], now: Date, counts: { sent: number; ended: number; failed: number }) {
+  // Recorded before sending: if something breaks in between, a text is skipped, never repeated.
+  // The random part makes this run's time different from another run's.
+  const at = now.getTime() + Math.floor(Math.random() * 60_000);
+  const updates: Array<{ id: string; fields: LeadUpdate }> = [];
+  const claimed: Array<{ id: string; index: number }> = [];
+  const before = await activeLeads();
+  for (const id of ids) {
+    const lead = before.get(id);
+    const step = lead && nextStep(lead, now);
+    if (!step || step.type === "wait") continue;
+    if (step.type === "send") {
+      claimed.push({ id, index: step.index });
+      const fields = { "Follow-up texts sent": step.index + 1, "Last follow-up text": new Date(at).toISOString() };
+      updates.push({ id, fields: { ...fields, "Follow-up note": "" } });
+    } else {
+      const fields =
+        step.type === "stop"
+          ? { "Follow-up": "Stopped", "Follow-up note": step.note }
+          : { "Follow-up": "Finished", "Follow-up note": "All texts sent, no reply" };
+      updates.push({ id, fields });
+      counts.ended += 1;
+    }
+  }
+  await updateLeads(updates);
+  if (!claimed.length) return;
+
+  // Vercel can start the job twice. If both runs recorded the same text, only the one whose time
+  // is still saved after this wait sends it.
+  await new Promise((resolve) => setTimeout(resolve, CLAIM_WAIT));
+  const after = await activeLeads(); // also leaves out anyone who replied a moment ago
+  for (const { id, index } of claimed) {
+    const lead = after.get(id);
+    if (!lead || lead.followUp.textsSent !== index + 1 || Date.parse(lead.followUp.lastTextAt ?? "") !== at) continue;
+    counts[await sendRecorded(lead, index)] += 1;
+  }
+}
+
+/** Sends every text that is due. Called by the daily job. */
 export async function runFollowUps(now = new Date()) {
   const counts = { sent: 0, ended: 0, failed: 0 };
   if (!["live", "test"].includes(process.env.FOLLOW_UP_MODE ?? "")) return counts;
 
-  const deadline = Date.now() + 45_000; // stop before the function's 60-second limit
-  for (const { id } of await listLeads({ activeOnly: true })) {
-    if (Date.now() > deadline) {
-      console.warn(`${TAG} Out of time; the rest go in the next run`);
-      break;
-    }
-    try {
-      const result = await processLead(id, now);
-      if (result) counts[result] += 1;
-    } catch (error) {
-      counts.failed += 1;
-      console.error(`${TAG} Could not process ${id}:`, error);
-    }
-  }
+  const deadline = Date.now() + 40_000; // stop before the function's 60-second limit
   try {
     await enrollCallers(now, deadline);
   } catch (error) {
     console.error(`${TAG} Could not look for new callers:`, error);
+  }
+
+  const due = (await listLeads({ activeOnly: true }))
+    .filter((l) => mayText(l.phone) && nextStep(l, now).type !== "wait")
+    .map((l) => l.id);
+  for (let i = 0; i < due.length; i += BATCH) {
+    if (Date.now() > deadline) {
+      // Tomorrow's run sends these; a text can go out up to two days late.
+      console.warn(`${TAG} Out of time with ${due.length - i} leads left`);
+      break;
+    }
+    const ids = due.slice(i, i + BATCH);
+    try {
+      await processBatch(ids, now, counts);
+    } catch (error) {
+      counts.failed += 1;
+      console.error(`${TAG} Could not finish the batch ${ids.join(", ")}:`, error);
+    }
   }
   return counts;
 }

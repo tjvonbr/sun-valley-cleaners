@@ -5,15 +5,11 @@ import type { Lead } from "@/lib/lead-status";
 // and a slower set for people who got a quote and went quiet. This file holds what each text says
 // and when it goes out. Sending lives in lib/follow-up-run.ts.
 
-const MINUTE = 60 * 1000;
-const HOUR = 60 * MINUTE;
+const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
-const CALL_FIRST = 5 * MINUTE; // time for the closer to call before the first text
 const AFTER_THEIR_CALL = HOUR; // time for the closer to finish the call and mark them quoted
-const EARLY = 5 * MINUTE; // a little under full days so sends don't drift later
-const FIRST_TEXT_EXPIRES = DAY; // "we got your request" makes no sense later than this
-const TOO_LATE = 2 * DAY; // sending was off this long past the due time, so stop instead
-const FINISH_AFTER = 3 * DAY; // time to reply to the last text
+const GRACE_DAYS = 2; // how many days late a text can still go out, in case the daily job misses a run
+const FINISH_DAYS = 3; // time to reply to the last text
 const OPENS = 9; // 9 AM to 7 PM Arizona time
 const CLOSES = 19;
 
@@ -99,13 +95,10 @@ export function followUpText(lead: Pick<Lead, "quotedAt" | "calledAt" | "firstNa
   return text(/^[A-Za-z][A-Za-z'-]{0,19}$/.test(word) ? word : "there");
 }
 
-/** How long to wait before the text at `index`, and when it's too late to send it. */
-function timing(lead: Lead, index: number): { due: number; expires: number } {
-  if (!lead.quotedAt && index === 0) {
-    return { due: lead.calledAt ? AFTER_THEIR_CALL : CALL_FIRST, expires: FIRST_TEXT_EXPIRES };
-  }
-  const days = lead.quotedAt ? QUOTE_TEXTS[index].day - (index ? QUOTE_TEXTS[index - 1].day : 0) : 1;
-  return { due: days * DAY - EARLY, expires: days * DAY + TOO_LATE };
+/** How many days after the one before it (or after the start, for the first) the text at `index` goes out. */
+function daysBefore(lead: Lead, index: number): number {
+  if (lead.quotedAt) return QUOTE_TEXTS[index].day - (index ? QUOTE_TEXTS[index - 1].day : 0);
+  return index ? 1 : 0;
 }
 
 export type FollowUpStep =
@@ -114,11 +107,16 @@ export type FollowUpStep =
   | { type: "stop"; note: string }
   | { type: "finish" };
 
-const PHOENIX_HOUR = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/Phoenix",
-  hour: "numeric",
-  hourCycle: "h23",
-});
+const PHOENIX_OFFSET = 7 * HOUR; // Arizona is UTC-7 all year
+
+/** Whether it's a time of day when texts may go out. */
+export function isTextingTime(now: Date): boolean {
+  const hour = new Date(now.getTime() - PHOENIX_OFFSET).getUTCHours();
+  return hour >= OPENS && hour < CLOSES;
+}
+
+/** Counts calendar days in Arizona, because the daily job doesn't run at exactly the same time each day. */
+const phoenixDay = (time: number) => Math.floor((time - PHOENIX_OFFSET) / DAY);
 
 /** Decides what to do with an Active lead right now. */
 export function nextStep(lead: Lead, now: Date): FollowUpStep {
@@ -135,14 +133,14 @@ export function nextStep(lead: Lead, now: Date): FollowUpStep {
 
   const sent = lead.followUp.textsSent;
   const from = sent ? lead.followUp.lastTextAt : (lead.quotedAt ?? lead.calledAt ?? lead.receivedAt);
-  const since = now.getTime() - Date.parse(from ?? "");
-  if (Number.isNaN(since)) return { type: "stop", note: "Missing date" };
-  if (sent >= textCount(lead)) return since > FINISH_AFTER ? { type: "finish" } : { type: "wait" };
+  const start = Date.parse(from ?? "");
+  if (Number.isNaN(start)) return { type: "stop", note: "Missing date" };
+  const days = phoenixDay(now.getTime()) - phoenixDay(start);
+  if (sent >= textCount(lead)) return days >= FINISH_DAYS ? { type: "finish" } : { type: "wait" };
 
-  const { due, expires } = timing(lead, sent);
-  if (since > expires) return { type: "stop", note: "Texts were paused too long" };
-  if (since < due) return { type: "wait" };
-
-  const hour = Number(PHOENIX_HOUR.format(now));
-  return hour >= OPENS && hour < CLOSES ? { type: "send", index: sent } : { type: "wait" };
+  const due = daysBefore(lead, sent);
+  if (days > due + GRACE_DAYS) return { type: "stop", note: "Texts were paused too long" };
+  if (days < due || !isTextingTime(now)) return { type: "wait" };
+  if (!sent && !lead.quotedAt && lead.calledAt && now.getTime() - start < AFTER_THEIR_CALL) return { type: "wait" };
+  return { type: "send", index: sent };
 }

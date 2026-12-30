@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { runFollowUps } from "@/lib/follow-up-run";
 
-// Meant to run every 5 minutes (see the README). Vercel sends CRON_SECRET as a bearer token.
+// Runs once a day around 10 AM Arizona time (vercel.json), the most the free Vercel plan allows. Vercel sends CRON_SECRET as a bearer token.
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
