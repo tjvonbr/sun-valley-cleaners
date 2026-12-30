@@ -11,6 +11,7 @@ import {
   normalizePhone,
   validateLead,
 } from "@/lib/first-clean";
+import { enrollFormLead } from "@/lib/follow-up-run";
 import { sendLeadToMeta } from "@/lib/meta-capi";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { escapeSlack, postSlackMessage } from "@/lib/slack";
@@ -23,6 +24,7 @@ import { escapeSlack, postSlackMessage } from "@/lib/slack";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const TAG = "[first-clean]";
 
@@ -49,13 +51,14 @@ function fail(error: string, status: number, extra: object = {}) {
   return NextResponse.json({ error, ...extra }, { status });
 }
 
-async function saveToAirtable(fields: Record<string, string>): Promise<boolean> {
+// Returns the new record's id, or null if it wasn't saved.
+async function saveToAirtable(fields: Record<string, string>): Promise<string | null> {
   const token = process.env.AIRTABLE_TOKEN;
   const baseId = process.env.AIRTABLE_LEADS_BASE_ID;
   const tableId = process.env.AIRTABLE_LEADS_TABLE_ID;
   if (!token || !baseId || !tableId) {
     console.error(`${TAG} Airtable is not configured`);
-    return false;
+    return null;
   }
   try {
     const res = await fetch(`https://api.airtable.com/v0/${baseId}/${tableId}`, {
@@ -67,11 +70,12 @@ async function saveToAirtable(fields: Record<string, string>): Promise<boolean> 
     });
     if (!res.ok) {
       console.error(`${TAG} Airtable create failed:`, res.status, await res.text().catch(() => ""));
+      return null;
     }
-    return res.ok;
+    return ((await res.json()) as { id: string }).id;
   } catch (error) {
     console.error(`${TAG} Airtable create threw:`, error);
-    return false;
+    return null;
   }
 }
 
@@ -174,7 +178,7 @@ export async function POST(request: Request) {
   const cookie = (name: string) =>
     request.headers.get("cookie")?.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))?.[1];
 
-  await sendLeadToMeta({
+  const toMeta = sendLeadToMeta({
     eventId,
     sourceUrl: text(request.headers.get("referer"), 2000) || new URL("/first-clean", request.url).href,
     phone,
@@ -186,6 +190,7 @@ export async function POST(request: Request) {
     fbc: cookie("_fbc") ?? (tracking.fbclid ? `fb.1.${Date.now()}.${tracking.fbclid}` : undefined),
     fbp: cookie("_fbp"),
   });
+  await Promise.all([toMeta, saved && enrollFormLead(saved, phone)]);
 
   return NextResponse.json({ ok: true, eventId });
 }
