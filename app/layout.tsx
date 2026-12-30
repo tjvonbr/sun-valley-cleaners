@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import HideOnLanding from "@/components/hide-on-landing";
+import HideOnDashboard from "@/components/hide-on-dashboard";
 import MetaPixel from "@/components/meta-pixel";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +31,9 @@ export default function RootLayout({
         <HideOnLanding>
           <Footer />
         </HideOnLanding>
-        <MetaPixel />
+        <HideOnDashboard>
+          <MetaPixel />
+        </HideOnDashboard>
       </body>
     </html>
   );
