@@ -45,6 +45,9 @@ function LeadCard({ lead }: { lead: Lead }) {
             {lead.email}
           </a>
         )}
+        {lead.calledAt && (
+          <span className="font-normal text-muted-foreground">Called us {DATE.format(new Date(lead.calledAt))}</span>
+        )}
         {lead.optedOut && <span className="text-destructive">Opted out of marketing</span>}
       </p>
       <FollowUpStatus lead={lead} total={textCount(lead)} />

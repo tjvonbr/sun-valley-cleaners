@@ -1,15 +1,20 @@
 import "server-only";
 import { normalizePhone } from "@/lib/first-clean";
-import { followUpText, nextStep } from "@/lib/follow-up";
+import { CALL_COUNTS_FOR, followUpText, nextStep } from "@/lib/follow-up";
 import type { Lead } from "@/lib/lead-status";
 import { getLead, listLeads, updateLead } from "@/lib/leads";
-import { sendText } from "@/lib/quo";
+import { lastIncomingCall, sendText } from "@/lib/quo";
 import { escapeSlack, postSlackMessage } from "@/lib/slack";
 
 // Env: FOLLOW_UP_MODE is "live", "test" or anything else for off. In test mode only the
 // numbers in FOLLOW_UP_TEST_PHONES (comma-separated) are ever enrolled or texted.
 
 const TAG = "[follow-up]";
+
+// Trevor decided that people who call us themselves get the texts without a consent record.
+// Other sources (Google LSA, Thumbtack and so on) still need one, even if they called.
+const CALLER_SOURCE = "Organic Inbound";
+const DAY = 24 * 60 * 60 * 1000;
 
 /** Whether automatic texts may go to this number in the current mode. */
 export function mayText(phone: string): boolean {
@@ -28,8 +33,8 @@ async function alertCloser(text: string): Promise<void> {
   if (channel) await postSlackMessage(escapeSlack(text), undefined, channel);
 }
 
-/** Starts the sequence for a lead that was just saved. Never throws. */
-export async function enrollLead(id: string, phone: string): Promise<void> {
+/** Starts the daily texts for a new lead, with the time of their call if that's why we may text them. Never throws. */
+export async function enrollLead(id: string, phone: string, calledAt?: string): Promise<void> {
   if (!mayText(phone)) return;
   try {
     // Someone who sends the form twice must not get two sets of texts, and someone who opted
@@ -42,9 +47,37 @@ export async function enrollLead(id: string, phone: string): Promise<void> {
         (l.followUp.state === "Active" || l.optedOut || l.status === "Won"),
     );
     if (blocked) return;
-    await updateLead(id, { "Follow-up": "Active", "Follow-up texts sent": 0 });
+    await updateLead(id, {
+      "Follow-up": "Active",
+      "Follow-up texts sent": 0,
+      ...(calledAt && { "Called us on": calledAt }),
+    });
   } catch (error) {
     console.error(`${TAG} Could not enroll ${id}:`, error);
+  }
+}
+
+/** Starts the daily texts for callers added to Airtable in the last day. */
+async function enrollCallers(now: Date, deadline: number): Promise<void> {
+  const since = new Date(now.getTime() - DAY);
+  const callers = (await listLeads()).filter(
+    (l) =>
+      l.source === CALLER_SOURCE &&
+      l.status === "New lead" &&
+      !l.followUp.state &&
+      !l.optedOut &&
+      Date.parse(l.receivedAt ?? "") > since.getTime() &&
+      mayText(l.phone),
+  );
+  for (const lead of callers) {
+    if (Date.now() > deadline) return;
+    try {
+      // The Source is typed in by hand, so the call itself has to be in Quo.
+      const calledAt = await lastIncomingCall(normalizePhone(lead.phone), since);
+      if (calledAt) await enrollLead(lead.id, lead.phone, calledAt);
+    } catch (error) {
+      console.error(`${TAG} Could not check calls for ${lead.id}:`, error);
+    }
   }
 }
 
@@ -59,15 +92,26 @@ export async function markLeadQuoted(id: string): Promise<{ error?: string }> {
   const number = normalizePhone(lead.phone);
   const others = number ? (await listLeads()).filter((l) => l.id !== id && normalizePhone(l.phone) === number) : [];
   let blocked = "";
+  let calledAt: string | null = null;
   if (!number) blocked = "no valid phone number";
   else if (lead.optedOut || others.some((l) => l.optedOut)) blocked = "opted out";
-  else if (!lead.hasConsent) blocked = "no record of consent to text";
   else if (!mayText(lead.phone)) blocked = "automatic texts are off";
+  else if (!lead.hasConsent && lead.source !== CALLER_SOURCE) blocked = "no record of consent to text";
+  else if (!lead.hasConsent) {
+    try {
+      calledAt = await lastIncomingCall(number, new Date(Date.now() - CALL_COUNTS_FOR));
+      if (!calledAt) blocked = "no consent record, and no call from them in Quo in the last 3 months";
+    } catch (error) {
+      console.error(`${TAG} Could not check calls for ${id}:`, error);
+      blocked = "couldn't check their calls in Quo";
+    }
+  }
 
   await updateLead(id, {
     Status: "In progress",
     Reason: "Quote sent",
     "Quoted on": new Date().toISOString(),
+    ...(calledAt && { "Called us on": calledAt }),
     "Follow-up": blocked ? "Stopped" : "Active",
     "Follow-up texts sent": 0,
     "Follow-up note": blocked && `Quoted, not texting: ${blocked}`,
@@ -134,6 +178,11 @@ export async function runFollowUps(now = new Date()) {
       console.error(`${TAG} Could not process ${id}:`, error);
     }
   }
+  try {
+    await enrollCallers(now, deadline);
+  } catch (error) {
+    console.error(`${TAG} Could not look for new callers:`, error);
+  }
   return counts;
 }
 
@@ -154,9 +203,13 @@ export async function handleReply(phone: string, text: string): Promise<void> {
 }
 
 export async function handleConversation(phone: string, startedAt: number): Promise<void> {
-  // Quo reports a call after it ends, so the call where the quote was given can arrive after the
-  // closer marks the lead quoted. That call must not end the quote texts.
-  await stopByPhone(phone, "Talked on the phone", (l) => !l.quotedAt || startedAt > Date.parse(l.quotedAt));
+  // Quo reports a call after it ends, so the call where the quote was given, or the one that let us
+  // text a caller, can arrive after the texts start. That call must not end them. The minute allows
+  // for small differences between Quo's timestamps.
+  await stopByPhone(phone, "Talked on the phone", (l) => {
+    const from = l.quotedAt ?? l.calledAt;
+    return !from || startedAt > Date.parse(from) + 60_000;
+  });
 }
 
 export async function handleOptOut(phone: string): Promise<void> {

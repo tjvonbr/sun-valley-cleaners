@@ -17,6 +17,8 @@ export interface Lead {
   receivedAt: string | null;
   /** When the closer last marked them quoted. Set means they get the quote texts, not the 7 daily ones. */
   quotedAt: string | null;
+  /** Their call to us that lets a lead without a consent record get automatic texts. */
+  calledAt: string | null;
   optedOut: boolean;
   hasConsent: boolean;
   followUp: {

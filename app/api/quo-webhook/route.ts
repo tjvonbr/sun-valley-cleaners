@@ -29,6 +29,7 @@ interface QuoEvent {
       text?: string;
       status?: string;
       duration?: number;
+      createdAt?: string;
       phoneNumber?: string;
       [key: string]: unknown;
     };
@@ -89,8 +90,7 @@ async function handleEvent(event: QuoEvent): Promise<void> {
       break;
     case "call.completed":
       if (resource?.status === "answered" && (resource.duration ?? 0) >= CONVERSATION_SECONDS) {
-        const endedAt = Date.parse(event.createdAt) || Date.now();
-        const startedAt = endedAt - (resource.duration ?? 0) * 1000;
+        const startedAt = Date.parse(resource.createdAt ?? "") || Date.now() - (resource.duration ?? 0) * 1000;
         for (const phone of context?.participants?.external ?? []) await handleConversation(phone, startedAt);
       }
       break;
