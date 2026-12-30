@@ -89,7 +89,9 @@ async function handleEvent(event: QuoEvent): Promise<void> {
       break;
     case "call.completed":
       if (resource?.status === "answered" && (resource.duration ?? 0) >= CONVERSATION_SECONDS) {
-        for (const phone of context?.participants?.external ?? []) await handleConversation(phone);
+        const endedAt = Date.parse(event.createdAt) || Date.now();
+        const startedAt = endedAt - (resource.duration ?? 0) * 1000;
+        for (const phone of context?.participants?.external ?? []) await handleConversation(phone, startedAt);
       }
       break;
     default:

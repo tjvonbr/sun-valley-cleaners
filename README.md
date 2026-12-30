@@ -59,6 +59,10 @@ opt-out, a call of a minute or more, a Won or Lost status, or the dashboard's St
 to send ends them too and alerts the leads Slack channel. Older leads and other sources are never enrolled, and neither is
 a number that opted out, already booked or is getting the texts now.
 
+**Quoted leads** get a slower set instead: 5 texts on Days 1, 3, 5, 8 and 14 after someone presses "Mark quoted" on the
+dashboard. The button ends any daily texts and sets Status to In progress and Reason to Quote sent. Texts only start if
+the lead has a Consent record, and the same things end them. Changing Status or Reason in Airtable doesn't start them.
+
 - `FOLLOW_UP_MODE`: `test`, `live` or `off`. Leaving it out also means off.
 - `FOLLOW_UP_TEST_PHONES`: in test mode, the only numbers that can be texted, separated by commas.
 - `QUO_API_KEY` and `QUO_PHONE_NUMBER_ID` (starts with `PN`): the Quo account and number that send.
@@ -74,4 +78,4 @@ deployment). Once on Pro, add this `vercel.json`:
 ```
 
 The Airtable Leads table needs these fields: Follow-up (Active, Stopped, Finished), Follow-up texts sent, Last
-follow-up text and Follow-up note.
+follow-up text, Follow-up note and Quoted on (date and time).

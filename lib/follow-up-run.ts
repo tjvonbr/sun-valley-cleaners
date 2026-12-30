@@ -48,6 +48,39 @@ export async function enrollLead(id: string, phone: string): Promise<void> {
   }
 }
 
+/**
+ * Records that a lead got a quote, ends their daily texts and starts the quote texts if they
+ * may be texted. Only the dashboard calls this, so no lead gets quote texts by itself.
+ */
+export async function markLeadQuoted(id: string): Promise<{ error?: string }> {
+  const lead = await getLead(id);
+  if (lead.status === "Won" || lead.status === "Lost") return { error: `This lead is marked ${lead.status}.` };
+
+  const number = normalizePhone(lead.phone);
+  const others = number ? (await listLeads()).filter((l) => l.id !== id && normalizePhone(l.phone) === number) : [];
+  let blocked = "";
+  if (!number) blocked = "no valid phone number";
+  else if (lead.optedOut || others.some((l) => l.optedOut)) blocked = "opted out";
+  else if (!lead.hasConsent) blocked = "no record of consent to text";
+  else if (!mayText(lead.phone)) blocked = "automatic texts are off";
+
+  await updateLead(id, {
+    Status: "In progress",
+    Reason: "Quote sent",
+    "Quoted on": new Date().toISOString(),
+    "Follow-up": blocked ? "Stopped" : "Active",
+    "Follow-up texts sent": 0,
+    "Follow-up note": blocked && `Quoted, not texting: ${blocked}`,
+  });
+  // The same person may have sent the form twice; only one record should be texting them.
+  for (const other of others) {
+    if (other.followUp.state === "Active") {
+      await updateLead(other.id, { "Follow-up": "Stopped", "Follow-up note": "Quoted on another record" });
+    }
+  }
+  return {};
+}
+
 async function processLead(id: string, now: Date): Promise<"sent" | "ended" | "failed" | null> {
   // Read again right before acting, in case they replied or were stopped a moment ago.
   const lead = await getLead(id);
@@ -71,7 +104,7 @@ async function processLead(id: string, now: Date): Promise<"sent" | "ended" | "f
     "Follow-up note": "",
   });
   try {
-    await sendText(normalizePhone(lead.phone), followUpText(step.index, lead.firstName));
+    await sendText(normalizePhone(lead.phone), followUpText(lead, step.index));
     return "sent";
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown error";
@@ -104,11 +137,13 @@ export async function runFollowUps(now = new Date()) {
   return counts;
 }
 
-/** Ends the sequence for anyone with this number. Returns the leads that were Active. */
-async function stopByPhone(phone: string, note: string): Promise<Lead[]> {
+/** Ends the sequence for anyone with this number who matches. Returns the leads that were Active. */
+async function stopByPhone(phone: string, note: string, matches = (_: Lead) => true): Promise<Lead[]> {
   const number = normalizePhone(phone);
   if (!number) return [];
-  const leads = (await listLeads({ activeOnly: true })).filter((l) => normalizePhone(l.phone) === number);
+  const leads = (await listLeads({ activeOnly: true })).filter(
+    (l) => normalizePhone(l.phone) === number && matches(l),
+  );
   for (const lead of leads) await updateLead(lead.id, { "Follow-up": "Stopped", "Follow-up note": note });
   return leads;
 }
@@ -118,8 +153,10 @@ export async function handleReply(phone: string, text: string): Promise<void> {
   if (lead) await alertCloser(`💬 ${lead.name} (${lead.phone}) replied: "${text.slice(0, 500)}"\nTheir automatic texts have stopped.`);
 }
 
-export async function handleConversation(phone: string): Promise<void> {
-  await stopByPhone(phone, "Talked on the phone");
+export async function handleConversation(phone: string, startedAt: number): Promise<void> {
+  // Quo reports a call after it ends, so the call where the quote was given can arrive after the
+  // closer marks the lead quoted. That call must not end the quote texts.
+  await stopByPhone(phone, "Talked on the phone", (l) => !l.quotedAt || startedAt > Date.parse(l.quotedAt));
 }
 
 export async function handleOptOut(phone: string): Promise<void> {

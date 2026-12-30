@@ -16,6 +16,8 @@ const FIELDS = [
   "Cadence",
   "Quote",
   "Status",
+  "Reason",
+  "Quoted on",
   "Notes",
   "Lead generated on",
   "Opted out of marketing campaigns?",
@@ -65,6 +67,7 @@ function toLead(id: string, f: Fields): Lead {
     status,
     notes: str(f.Notes),
     receivedAt: str(f["Lead generated on"]) || null,
+    quotedAt: str(f["Quoted on"]) || null,
     optedOut: f["Opted out of marketing campaigns?"] === "Yes",
     hasConsent: Boolean(str(f["Consent record"])),
     followUp: {

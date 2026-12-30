@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getDashboardUser } from "@/lib/auth";
+import { markLeadQuoted } from "@/lib/follow-up-run";
 import { LEAD_STATUSES } from "@/lib/lead-status";
 import { updateLead } from "@/lib/leads";
 
@@ -34,6 +35,20 @@ export async function stopFollowUp(id: string): Promise<{ error?: string }> {
   } catch (error) {
     console.error("[dashboard] Stopping follow-up failed:", error);
     return { error: "Couldn't stop the texts. Try again." };
+  }
+  revalidatePath("/dashboard");
+  return {};
+}
+
+export async function markQuoted(id: string): Promise<{ error?: string }> {
+  if (!(await getDashboardUser())) return { error: "Please sign in again." };
+  if (typeof id !== "string" || !RECORD_ID.test(id)) return { error: "That change isn't valid." };
+  try {
+    const result = await markLeadQuoted(id);
+    if (result.error) return result;
+  } catch (error) {
+    console.error("[dashboard] Marking quoted failed:", error);
+    return { error: "Couldn't mark them quoted. Try again." };
   }
   revalidatePath("/dashboard");
   return {};

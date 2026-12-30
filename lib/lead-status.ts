@@ -15,6 +15,8 @@ export interface Lead {
   status: LeadStatus | null;
   notes: string;
   receivedAt: string | null;
+  /** When the closer last marked them quoted. Set means they get the quote texts, not the 7 daily ones. */
+  quotedAt: string | null;
   optedOut: boolean;
   hasConsent: boolean;
   followUp: {
