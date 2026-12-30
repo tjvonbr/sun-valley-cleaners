@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 // Sign-in for /dashboard: Google accounts only. The email must be on the company domain AND
 // be listed in DASHBOARD_ALLOWED_EMAILS (comma-separated). An empty list lets nobody in.
 // Env: DASHBOARD_ALLOWED_EMAILS, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, NEXTAUTH_SECRET,
-// NEXTAUTH_URL (https://www.sunvalleycleaners.com in production).
+// NEXTAUTH_URL (https://app.sunvalleycleaners.com in production).
 
 export const SIGN_IN_PATH = "/dashboard/sign-in";
 const COMPANY_DOMAIN = "@sunvalleycleaners.com";
